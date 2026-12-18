@@ -1,0 +1,37 @@
+<section class="pf-card gh-activity" data-portfolio-card="github" data-github-activity data-url="{{ github_activity_url }}" aria-labelledby="github-activity-heading">
+  <header class="gh-heading">
+    <h2 id="github-activity-heading">Активность на GitHub</h2>
+    <div class="pf-heading-actions">
+      <a class="gh-account" href="https://github.com/{{ github_login }}" rel="noopener noreferrer" target="_blank"
+         aria-label="@{{ github_login }} — открыть профиль на GitHub">@{{ github_login }}</a>
+      {% include "students/section_edit.html" with href=profile_editor fragment='#id_github' label='Активность на GitHub' section_key='github' %}
+    </div>
+  </header>
+  <div class="gh-message" data-activity-message hidden>
+    <p role="status" data-activity-state></p>
+    <button type="button" data-activity-retry hidden>Повторить загрузку</button>
+  </div>
+  <p class="gh-note" data-activity-fallback>Календарь доступен по ссылке на профиль GitHub.</p>
+  <div class="gh-data" data-activity-content hidden>
+    <div class="gh-overview">
+      <p class="gh-total"><strong data-activity-total></strong> <span data-activity-unit></span></p>
+      <p class="gh-range" data-activity-range></p>
+    </div>
+    <p class="gh-empty" data-activity-empty hidden>За этот период GitHub не показывает вкладов.</p>
+    <div class="gh-plot">
+      <div class="gh-weekdays" aria-hidden="true"><span>Пн</span><span>Ср</span><span>Пт</span><span>Вс</span></div>
+      <div class="gh-scroll" data-activity-scroll>
+        <div class="gh-days" data-activity-days role="group" aria-label="Вклады по дням" aria-describedby="github-calendar-keys"></div>
+      </div>
+      <span class="gh-tip" data-activity-tip aria-hidden="true" hidden></span>
+    </div>
+    <p class="gh-scroll-hint" data-activity-scroll-hint hidden>Прокрутите календарь вбок, чтобы увидеть другие недели.</p>
+    <p class="gh-a11y" id="github-calendar-keys">Клавиши вверх и вниз выбирают соседний день, влево и вправо — соседнюю неделю. Home и End переходят к началу и концу периода.</p>
+    <div class="gh-legend" aria-label="Интенсивность вкладов от меньшей к большей">
+      <span>Меньше</span>
+      <i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i>
+      <span>Больше</span>
+    </div>
+    <p class="gh-note" data-activity-stale hidden></p>
+  </div>
+</section>

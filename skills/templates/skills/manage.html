@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Справочник навыков · TALANT NARXOZ{% endblock %}
+{% block content %}
+<section class="skills-directory" aria-labelledby="directory-title">
+  <h1 id="directory-title">Справочник навыков</h1>
+  <form id="skill-directory-search" data-network-form class="skills-card skills-search" method="get" role="search">
+    <label for="skill-search">Поиск по названию или варианту написания</label>
+    <div class="skills-search-controls">
+      <input id="skill-search" type="search" name="q" value="{{ q }}" maxlength="255" placeholder="Например, Python">
+      <button class="skills-action" type="submit">Найти</button>
+      <span data-search-part="skills-reset">{% if q %}<a class="skills-back" href="{% url 'skills:manage' %}">Сбросить поиск</a>{% endif %}</span>
+    </div>
+  </form>
+  <div data-search-part="skills-results"><p class="skills-count" data-search-summary role="status">{% if q %}Найдено{% else %}Всего навыков{% endif %} <strong>{{ page.paginator.count }}</strong></p>
+  {% if page %}
+  <ul class="skills-list">
+    {% for skill in page %}
+    <li>
+      <div class="skills-name"><strong>{{ skill }}</strong>
+      {% if skill.localized_name and skill.localized_name != skill.name %}<small>{{ skill.name }}</small>{% endif %}
+      {% if skill.aliases.all %}<small>Другие названия · {% for alias in skill.aliases.all|slice:":4" %}{{ alias.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</small>{% endif %}
+      </div>
+      <a class="skills-edit-link" id="entry-{{ forloop.counter }}" href="{% url 'skills:edit' skill.pk %}?q={{ q|urlencode }}&amp;page={{ page.number }}&amp;row={{ forloop.counter }}" aria-label="Изменить навык «{{ skill }}»">Изменить</a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <div class="skills-card skills-empty" role="status">
+    <p>По запросу «{{ q }}» навыков не найдено.</p>
+    <a href="{% url 'skills:manage' %}" class="skills-outline">Показать все навыки</a>
+  </div>
+  {% endif %}
+  {% if page.paginator.num_pages > 1 %}
+  <nav class="skill-paging" aria-label="Страницы справочника">
+    {% if page.has_previous %}<a class="skills-outline" href="?q={{ q|urlencode }}&amp;page={{ page.previous_page_number }}">Назад</a>{% endif %}
+    <span>Страница {{ page.number }} из {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a class="skills-outline" href="?q={{ q|urlencode }}&amp;page={{ page.next_page_number }}">Далее</a>{% endif %}
+  </nav>
+  {% endif %}
+</div></section>
+{% endblock %}

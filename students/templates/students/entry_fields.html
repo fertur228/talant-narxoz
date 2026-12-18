@@ -1,0 +1,31 @@
+    <section class="form-section"{% if not dialog %} aria-labelledby="editor-details"{% endif %}>{% if not dialog %}<h2 id="editor-details">{% if editor_kind == 'project' %}О проекте{% else %}О сертификате{% endif %}</h2>{% endif %}
+      <div class="form-section-fields">
+        {% include 'field.html' with field=form.title %}
+        {% if editor_kind == 'project' %}
+          {% include 'field.html' with field=form.description %}
+          {% include 'students/segments.html' with field=form.status %}
+          {% include 'field.html' with field=form.started_on %}
+          {% include 'field.html' with field=form.ended_on %}
+        {% else %}
+          {% include 'field.html' with field=form.issuer %}
+          {% include 'field.html' with field=form.issued_on %}
+          {% include 'field.html' with field=form.expires_on %}
+        {% endif %}
+      </div>
+    </section>
+    <section class="form-section" aria-labelledby="editor-skills"><h2 id="editor-skills">Навыки</h2>
+      <div class="form-section-fields">{% include 'field.html' with field=form.skills %}</div>
+    </section>
+    <section class="form-section" aria-labelledby="editor-material"><h2 id="editor-material">Материал</h2>
+      <div class="form-section-fields">
+        {% if form.remove_file %}
+          {% include "students/attachment.html" with entry=stored_attachment only %}
+          {% include 'field.html' with field=form.remove_file %}
+        {% endif %}
+        <div class="editor-attachment">
+          {% include 'field.html' with field=form.file %}
+          <button type="button" class="image-editor-remove" data-attachment-clear hidden>Снять выбранный файл</button>
+        </div>
+        {% include 'field.html' with field=form.external_url %}
+      </div>
+    </section>

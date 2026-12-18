@@ -1,0 +1,47 @@
+{% extends "jobs/section.html" %}
+{% load static %}
+{% block title %}Компании · Talant{% endblock %}
+{% block head %}{{ block.super }}
+<link rel="stylesheet" href="{% static 'students/catalog.css' %}">
+<link rel="stylesheet" href="{% static 'jobs/company-cards.css' %}">
+<script src="{% static 'catalog-filters.js' %}" defer></script>
+<script src="{% static 'students/catalog.js' %}" defer></script>
+{% endblock %}
+{% block workspace %}
+<section id="company-directory" aria-labelledby="company-title">
+<div class="jobs-pagehead"><h1 id="company-title">Компании</h1><div data-search-part="company-create">{% if employers or status or query %}<a class="tn-btn" href="{% url 'jobs:partner_create' %}">Добавить партнёра</a>{% endif %}</div></div>
+<form id="tj-companies" method="get" role="search" aria-label="Поиск компаний" data-network-form>
+  <div class="toolbar">
+    <label class="catalog-query"><span>Название компании</span><input type="search" id="company-name" name="q" value="{{ query }}" placeholder="Например, Oki" maxlength="150" autocomplete="off"></label>
+    <button class="catalog-filter-button" type="button" aria-controls="company-filters" aria-expanded="false" hidden><span class="catalog-filter-icon" aria-hidden="true"></span>Фильтры<span class="catalog-badge" data-search-part="company-badge">{% if status %}1{% endif %}</span></button>
+    <button class="catalog-submit" type="submit">Найти</button>
+  </div>
+  <div class="catalog-panel" id="company-filters"><fieldset><legend>Статус компании</legend><div class="catalog-choices">
+    <label><input type="radio" name="status" value="" {% if not status %}checked{% endif %}><span>Все статусы</span></label>
+    {% for key, label in choices %}<label><input type="radio" name="status" value="{{ key }}" {% if status == key %}checked{% endif %}><span>{{ label }}</span></label>{% endfor %}
+  </div></fieldset></div>
+</form>
+<div data-search-part="company-chips">{% if query or status %}<div class="catalog-active" aria-label="Применённые условия">
+  {% if query %}<a class="catalog-chip" aria-label="Снять условие «{{ query }}»" href="{% url 'jobs:companies' %}{% if status %}?status={{ status }}{% endif %}">{{ query }} <span aria-hidden="true">×</span></a>{% endif %}
+  {% if status %}<a class="catalog-chip" aria-label="Снять условие «{{ status_label }}»" href="{% url 'jobs:companies' %}{% if query %}?q={{ query|urlencode:'' }}{% endif %}">{{ status_label }} <span aria-hidden="true">×</span></a>{% endif %}
+  <a class="catalog-reset" href="{% url 'jobs:companies' %}#company-name">Сбросить всё</a>
+</div>{% endif %}</div>
+<div data-search-part="company-results"><header class="catalog-results-header"><h2>Результаты поиска</h2><span class="catalog-count" data-search-summary role="status">{{ count_label }}</span></header>
+<div class="company-grid">{% for employer in employers %}
+{% include 'jobs/company_card.html' %}
+{% empty %}
+<section class="tn-card tn-mascot-state">
+  <div class="tn-mascot-copy">
+    {% if status or query %}
+    <h2>{% if query %}Компании не найдены{% else %}Компаний с таким статусом пока нет{% endif %}</h2>
+    <a class="tn-btn tn-btn--secondary" href="{% url 'jobs:companies' %}">Сбросить фильтры</a>
+    {% else %}
+    <h2>В справочнике пока нет компаний</h2>
+    <p>Добавьте партнёра, чтобы публиковать от его имени вакансии и стажировки.</p>
+    <a class="tn-btn" href="{% url 'jobs:partner_create' %}">Добавить партнёра</a>
+    {% endif %}
+  </div>
+  {% if status or query %}{% include 'mascot.html' with pose='search' only %}{% else %}{% include 'mascot.html' with pose='welcome' only %}{% endif %}
+</section>{% endfor %}</div>
+</div></section>
+{% endblock %}

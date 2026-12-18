@@ -1,0 +1,29 @@
+@import "../static/design.css";
+@import "../static/site.css";
+@import "../static/forms.css";
+@import "../static/notifications.css";
+@import "../jobs/static/jobs/board.css";
+@import "../jobs/static/jobs/manage.css";
+@import "../skills/static/skills/picker.css";
+@import "../students/static/students/avatar.css";
+@import "../students/static/students/portfolio.css";
+@import "../students/static/students/editor.css";
+@import "../students/static/students/catalog.css";
+@import "../students/static/students/github_activity.css";
+@import "../students/static/students/attachments.css";
+@import "./avatar-editor.css";
+@import "./jobs.css";
+@import "../jobs/static/jobs/company-cards.css";
+@import "../jobs/static/jobs/vacancy-detail.css";
+@import "../jobs/static/jobs/vacancy-paste.css";
+@import "../jobs/static/jobs/employer-picker.css";
+@import "./profile-layout.css";
+@import "./student.css";
+@import "./inline-entries.css";
+@import "../static/entry-dialog.css";
+@import "../students/static/students/resume-import.css";
+@import "../students/static/students/resume-entry-review.css";
+
+.tn-nav-pending :is(.site-nav, .menu-toggle, .header-actions),
+.tn-nav-pending [data-guest-landing],
+.tn-menu-empty .menu-toggle { visibility: hidden; }

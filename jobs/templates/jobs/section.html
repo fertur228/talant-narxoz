@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% load static %}
+{% block head %}{{ block.super }}<link rel="stylesheet" href="{% static 'jobs/board.css' %}"><link rel="stylesheet" href="{% static 'jobs/manage.css' %}">{% endblock %}
+{% block content %}<div class="jobs-shell">{% include "jobs/symbols.html" %}{% block workspace %}{% endblock %}</div>{% endblock %}

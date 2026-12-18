@@ -1,0 +1,25 @@
+<div class="image-editor form-field{% if field.errors %} invalid{% endif %}" data-field="{{ field.name }}"
+     data-image-editor data-initial-url="{{ initial_url|default:'' }}" data-name-field="{{ name_field|default:'full_name' }}" data-subject="{{ subject|default:'фото' }}">
+  <div class="image-editor-row">
+    {% if frame_field %}<span class="student-frame" data-avatar-frame="{{ frame_field.value|default:'none' }}">{% endif %}
+    <label class="image-editor-portrait" for="{{ field.auto_id }}" aria-hidden="true"><span data-initials{% if initial_url %} hidden{% endif %}>{{ initials|default:'—' }}</span>
+      <img data-preview alt="" width="64" height="64" {% if initial_url %}src="{{ initial_url }}"{% else %}hidden{% endif %}>
+    </label>
+    {% if frame_field %}<span class="student-frame-label">{{ form.frame_label }}</span></span>{% endif %}
+    <div>
+      <div class="image-editor-actions">
+        <label class="image-editor-picker"><span id="{{ field.auto_id }}_label">{% if initial_url %}Заменить{% else %}Добавить{% endif %} {{ subject|default:'фото' }}</span>
+          <input type="file" id="{{ field.auto_id }}" name="{{ field.html_name }}" accept="image/jpeg,image/png,image/webp"
+                 aria-labelledby="{{ field.auto_id }}_label" aria-describedby="{{ field.auto_id }}_helptext{% if field.errors %} {{ field.auto_id }}_error{% endif %} {{ field.auto_id }}_preview_error"{% if field.errors %} aria-invalid="true"{% endif %}>
+        </label>
+        <button type="button" class="image-editor-remove" data-remove-image aria-label="Удалить {{ subject|default:'фото' }}" hidden>Удалить</button>
+      </div>
+      <div class="image-editor-hint" id="{{ field.auto_id }}_helptext">JPG, PNG или WebP до 10 МБ</div>
+    </div>
+  </div>
+  {% if remove_field or clear_name %}<input data-image-clear name="{% if remove_field %}{{ remove_field.html_name }}{% else %}{{ clear_name }}{% endif %}" type="checkbox" hidden>
+    {% if initial_url %}<noscript><label><input name="{% if remove_field %}{{ remove_field.html_name }}{% else %}{{ clear_name }}{% endif %}" type="checkbox">Удалить {{ subject|default:'фото' }}</label></noscript>{% endif %}
+  {% endif %}
+  <p class="image-editor-error" id="{{ field.auto_id }}_preview_error" data-image-error role="alert"></p>
+  <div class="form-errors" role="alert">{{ field.errors }}</div>
+</div>

@@ -1,0 +1,34 @@
+<article class="management-card company-card" aria-labelledby="employer-{{ employer.pk }}">
+  <header class="company-card__head">
+    {% include 'jobs/mark.html' %}
+    <h2 id="employer-{{ employer.pk }}" tabindex="-1"><button type="button" class="company-card__open" popovertarget="company-info-{{ employer.pk }}" aria-haspopup="dialog"><span>{{ employer.name }}</span><span class="company-card__arrow" aria-hidden="true">›</span></button></h2>
+  </header>
+  <div class="company-card__status">
+    <strong>{% if employer.has_members %}{{ employer.get_approval_display }}{% elif employer.approval == "approved" %}Партнёр без аккаунта{% else %}{{ employer.get_approval_display }} · Без представителей{% endif %}</strong>
+    {% if employer.has_members %}
+    <div class="company-card__decisions">
+      {% if employer.approval != 'approved' %}<form method="post" data-network-form data-notice-id="employer-{{ employer.pk }}" action="{% url 'jobs:review' employer.pk 'approved' %}">{% csrf_token %}<input type="hidden" name="list_status" value="{{ status }}"><input type="hidden" name="q" value="{{ query }}"><button type="submit" aria-describedby="employer-{{ employer.pk }}">Одобрить</button></form>{% endif %}
+      {% if employer.approval != 'rejected' %}<form method="post" data-network-form data-notice-id="employer-{{ employer.pk }}" action="{% url 'jobs:review' employer.pk 'rejected' %}">{% csrf_token %}<input type="hidden" name="list_status" value="{{ status }}"><input type="hidden" name="q" value="{{ query }}"><button type="submit" aria-describedby="employer-{{ employer.pk }}">Отклонить</button></form>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+  <p class="company-card__summary">{{ employer.description }}</p>
+  <div class="company-card__meta">
+    {% if employer.contact %}<p class="company-card__contact"><small>Контакт представителя</small><span>{{ employer.contact }}</span></p>
+    {% elif employer.representative_id %}<p class="company-card__contact"><small>Почта представителя</small><span>{{ employer.representative.email }}</span></p>{% endif %}
+    {% if employer.website %}<a href="{{ employer.website }}" target="_blank" rel="noopener noreferrer">Сайт компании</a>{% endif %}
+  </div>
+  <div class="company-card__actions">
+    <a class="tn-link" href="{% url 'jobs:employer_edit' employer.pk %}" aria-label="Редактировать компанию">Редактировать</a>
+    <a class="tn-link" href="{% url 'jobs:representatives' employer.pk %}">Представители</a>
+    <a class="tn-btn tn-btn--secondary" href="{% url 'jobs:create' %}?employer={{ employer.pk }}">Создать вакансию</a>
+  </div>
+  <div class="company-info" id="company-info-{{ employer.pk }}" popover="auto" role="dialog" aria-labelledby="company-info-title-{{ employer.pk }}">
+    <header><h2 id="company-info-title-{{ employer.pk }}">{{ employer.name }}</h2><button type="button" class="company-info__close" popovertarget="company-info-{{ employer.pk }}" popovertargetaction="hide" aria-label="Закрыть" autofocus>×</button></header>
+    <p class="company-info__status">{{ employer.get_approval_display }}</p>
+    {% if employer.description %}<p class="company-info__text">{{ employer.description }}</p>{% endif %}
+    {% if employer.contact %}<p class="company-info__text"><strong>Контакт представителя</strong><br>{{ employer.contact }}</p>{% endif %}
+    {% if employer.representative_id %}<p class="company-info__text"><strong>Почта представителя</strong><br>{{ employer.representative.email }}</p>{% endif %}
+    {% if employer.website %}<a href="{{ employer.website }}" target="_blank" rel="noopener noreferrer">Сайт компании</a>{% endif %}
+  </div>
+</article>

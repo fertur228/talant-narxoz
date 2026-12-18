@@ -1,0 +1,26 @@
+.student-frame {
+  display: inline-grid;
+  gap: 0;
+  justify-items: center;
+  align-content: center;
+  flex: none;
+  max-width: 100%;
+}
+.student-frame:not([data-avatar-frame="none"]) > :first-child {
+  border-radius: 50%;
+  outline: 3px solid var(--tn-primary);
+  outline-offset: 2px;
+  margin: 5px;
+}
+.student-frame-label {
+  position: relative;
+  margin-top: -10px;
+  padding: 3px 8px;
+  border: 1px solid var(--tn-surface);
+  border-radius: 999px;
+  background: var(--tn-primary);
+  color: white;
+  font: 650 12px/1.25 var(--tn-font);
+  white-space: nowrap;
+}
+.student-frame[data-avatar-frame="none"] .student-frame-label { display: none; }

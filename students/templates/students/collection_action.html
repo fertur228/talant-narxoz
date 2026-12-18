@@ -1,0 +1,7 @@
+{% if owner %}
+  {% if section.definition.kind %}
+    <a class="pf-entry-action" data-entry-dialog data-entry-key="new-{{ section.slug }}" aria-haspopup="dialog" aria-label="{{ section.definition.add_label }}" title="{{ section.definition.add_label }}" href="{% url 'students:entry_new' section.definition.kind %}{% if full %}?from={{ section.slug }}{% endif %}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+  {% else %}
+    <a class="pf-link" href="{% url 'students:edit' %}{% if full %}?from=skills{% endif %}#id_skills">{{ section.definition.add_label }}</a>
+  {% endif %}
+{% endif %}

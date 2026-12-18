@@ -1,0 +1,403 @@
+/* The lower half of the public landing. Each section has its own anchor and stays
+   readable in the static HTML while its below-the-fold images load. */
+.talant-guide, .talant-finish, .talant-directory {
+  --guide-width: min(1120px, calc(100% - 2 * clamp(16px, 3.2vw, 32px)));
+}
+.talant-guide {
+  width: var(--guide-width);
+  margin-inline: auto;
+  padding-block: clamp(42px, 6vw, 92px);
+  color: #171627;
+}
+.talant-guide__heading {
+  margin: 0 auto clamp(24px, 3.6vw, 46px);
+  text-align: center;
+}
+.talant-guide__heading h2, .talant-finish h2 {
+  margin: 0;
+  color: inherit;
+  font: 730 clamp(1.92rem, 3.65vw, 3.45rem)/1.08 var(--tn-font);
+  letter-spacing: -.05em;
+  text-wrap: balance;
+  scroll-margin-top: 6.25rem;
+}
+.talant-guide__heading p, .talant-finish p {
+  margin: 12px auto 0;
+  color: #575768;
+  font-size: clamp(1rem, 1.36vw, 1.17rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.talant-guide h3 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(1.15rem, 1.7vw, 1.55rem);
+  line-height: 1.16;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.talant-stories, .talant-start {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 24px);
+}
+.talant-story {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e8e4e0;
+  border-radius: 20px;
+  background: #fff;
+}
+.talant-story img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.95;
+  object-fit: cover;
+  background: #eeebe8;
+}
+.talant-story > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  padding: clamp(16px, 2vw, 25px);
+}
+.talant-story p, .talant-start__card p, .talant-path p, .landing-questions details p {
+  margin: 10px 0 0;
+  color: #53545c;
+  font-size: 1rem;
+  line-height: 1.52;
+}
+.talant-story a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  margin-top: auto;
+  min-height: 44px;
+  padding-top: 12px;
+  color: var(--tn-primary);
+  font-size: .9rem;
+  font-weight: 625;
+  line-height: 1.35;
+  text-underline-offset: .2em;
+}
+.talant-compare {
+  width: min(100%, 775px);
+  position: relative;
+  margin: 0 auto;
+  padding: clamp(44px, 5.5vw, 64px) clamp(18px, 3.4vw, 44px) clamp(18px, 2.5vw, 30px);
+  border: 5px solid white;
+  border-radius: 27px;
+  background: #1c1c29;
+  box-shadow: 0 0 0 1px #d9d6d1, 0 14px 30px #20132912;
+}
+.talant-guide--examples .talant-guide__heading { margin-bottom: clamp(54px, 6vw, 76px); }
+.talant-compare__badge {
+  position: absolute;
+  inset: 0 auto auto 50%;
+  transform: translate(-50%, -50%) rotate(-5deg);
+  width: clamp(62px, 8vw, 86px);
+  height: clamp(62px, 8vw, 86px);
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background-color: #f7e6d6;
+  box-shadow: 0 4px 12px #0d10202b;
+}
+.talant-compare__badge img {
+  position: absolute;
+  width: 181%;
+  max-width: none;
+  height: auto;
+  inset: -7% auto auto -36%;
+}
+.talant-compare table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  color: #fff;
+  font-size: clamp(.94rem, 1.4vw, 1.13rem);
+  line-height: 1.4;
+}
+.talant-compare th {
+  width: 50%;
+  padding: 0 12px 16px 0;
+  text-align: left;
+  font-weight: 680;
+  font-size: clamp(1.05rem, 1.8vw, 1.42rem);
+  letter-spacing: -.025em;
+}
+.talant-compare td { border-top: 1px solid #454452; padding: 14px 12px 14px 0; vertical-align: top; }
+.talant-compare :is(td, th):first-child { color: #c6c5d0; }
+.talant-compare :is(td, th):last-child { padding-inline: 14px 0; }
+.talant-path {
+  list-style: none;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 0 0 11px;
+}
+.talant-path li {
+  position: relative;
+  padding: 0 0 clamp(28px, 4.8vw, 65px) clamp(25px, 4vw, 45px);
+  border-inline-start: 2px solid #dcb2b6;
+}
+.talant-path li:last-child { border-color: transparent; padding-bottom: 0; }
+.talant-path li::before {
+  position: absolute;
+  top: .2em;
+  left: -9px;
+  width: 16px;
+  height: 16px;
+  border: 4px solid #a02a35;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 0 5px #fbebec;
+  content: "";
+  box-sizing: border-box;
+}
+.talant-path h3 { font-size: clamp(1.24rem, 2.2vw, 1.84rem); }
+.talant-path p { max-width: 59ch; }
+.talant-start__card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: clamp(240px, 22vw, 302px);
+  padding: clamp(18px, 2.45vw, 32px);
+  border-radius: 22px;
+  color: #151725;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1px #1717270a;
+}
+.talant-start__card:hover { color: #151725; box-shadow: inset 0 0 0 2px #15172555; }
+.talant-start__card p { margin-top: 8px; max-width: 29ch; color: #454850; }
+.talant-start__card--student { background: linear-gradient(145deg, #f0f8eb, #cbe9c0); }
+.talant-start__card--company { background: linear-gradient(145deg, #fdf5e8, #ebd7b9); }
+.talant-start__card--university { background: linear-gradient(145deg, #e9f8fa, #bfe3f3); }
+.talant-start__arrow {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: auto 16px 16px auto;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #26303533;
+  border-radius: 50%;
+  background: #ffffffa3;
+  font-weight: 650;
+}
+.talant-start__tags, .talant-start__stack, .talant-start__group { margin-top: auto; }
+.talant-start__tags {
+  display: flex;
+  width: min(90%, 206px);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  padding: 24px 20px 8px 5px;
+}
+.talant-start__tags span {
+  padding: 5px 10px;
+  border: 1px solid #334b3a70;
+  border-radius: 10px;
+  background: #fffdf8;
+  box-shadow: 0 2px 0 #334b3a59;
+  font-size: .84rem;
+  font-weight: 630;
+  line-height: 1.2;
+  transform: rotate(-5deg);
+}
+.talant-start__tags span:nth-child(2) { transform: rotate(5deg); }
+.talant-start__tags span:last-child { margin-left: 18px; transform: rotate(-2deg); }
+.talant-start__stack {
+  align-self: center;
+  display: grid;
+  gap: 5px;
+  align-content: center;
+  position: relative;
+  width: min(90%, 166px);
+  height: 82px;
+  padding: 8px 14px;
+  border: 1px solid #9f1f29;
+  border-radius: 10px;
+  background: #b52b3c;
+  color: white;
+  box-shadow: 0 -5px #e78790, 0 -9px #f0aaae, 0 8px 15px #6829251c;
+  transform: rotate(-4deg);
+}
+.talant-start__stack span { font-size: .87rem; font-weight: 640; line-height: 1.2; }
+.talant-start__stack i { width: 65%; height: 3px; border-radius: 3px; background: #ffffff85; }
+.talant-start__stack i:last-child { width: 40%; }
+.talant-start__group { display: flex; align-items: center; align-self: center; padding: 14px 12px 4px 0; }
+.talant-start__group span {
+  position: relative;
+  width: clamp(40px, 4vw, 60px);
+  aspect-ratio: 1;
+  border: 3px solid #eaf8fc;
+  border-radius: 50%;
+  overflow: hidden;
+  color: #644f76;
+  background: #eee3eb;
+}
+.talant-start__group span + span { margin-left: -13px; }
+.talant-start__group span:nth-child(2) { background: #f4d0bd; color: #885744; }
+.talant-start__group span:nth-child(3) { background: #c4e3dc; color: #31706a; }
+.talant-start__group span::before, .talant-start__group span::after {
+  position: absolute;
+  inset: 17% auto auto 34%;
+  width: 32%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: currentColor;
+  content: "";
+}
+.talant-start__group span::after { inset: 55% auto auto 13%; width: 74%; }
+.landing-questions__items {
+  width: min(100%, 760px);
+  margin-inline: auto;
+}
+.landing-questions details { border-top: 1px solid #dfdedf; }
+.landing-questions details:last-child { border-bottom: 1px solid #dfdedf; }
+.landing-questions summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  min-height: 56px;
+  padding-block: 18px;
+  color: #202032;
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  font-weight: 620;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.landing-questions summary::-webkit-details-marker { display: none; }
+.landing-questions summary::after {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  background: linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat;
+  color: var(--tn-primary);
+  content: "";
+}
+.landing-questions details[open] summary::after { background-size: 100% 2px, 0 0; }
+.landing-questions details[open] summary, .landing-questions summary:hover { color: var(--tn-primary); }
+.landing-questions details p { margin: 0; padding: 0 24px 22px 0; max-width: 65ch; }
+.talant-finish {
+  width: var(--guide-width);
+  margin: clamp(18px, 2vw, 35px) auto clamp(36px, 5vw, 70px);
+}
+.talant-finish__inner {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(86px, 13%) auto;
+  align-items: center;
+  gap: clamp(16px, 2.8vw, 40px);
+  overflow: hidden;
+  padding: clamp(24px, 3.6vw, 48px);
+  border-radius: 24px;
+  background: #c3edcf;
+  color: #122f27;
+}
+.talant-finish__inner::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -90% -10%;
+  opacity: .26;
+  transform: rotate(-8deg);
+  background:
+    repeating-radial-gradient(ellipse at 76% 38%, transparent 0 23px, #78bc91 24px 37px, transparent 38px 58px);
+  pointer-events: none;
+}
+.talant-finish h2 { font-size: clamp(1.55rem, 2.6vw, 2.65rem); }
+.talant-finish p { margin: 9px 0 0; max-width: 40ch; color: #254e3b; }
+.talant-finish .tn-btn {
+  gap: 10px;
+  border-radius: 999px;
+  background: #162a23;
+  color: #fff;
+  text-align: center;
+}
+.talant-finish .tn-btn:hover { background: #284a38; }
+.talant-finish img { display: block; width: 100%; height: auto; }
+.talant-directory {
+  background: #11111e;
+  color: white;
+}
+.talant-directory__inner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 4vw, 64px);
+  width: var(--guide-width);
+  margin-inline: auto;
+  padding-block: clamp(34px, 4.5vw, 64px);
+}
+.talant-directory h2 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: clamp(1.05rem, 1.5vw, 1.28rem);
+  font-weight: 640;
+  letter-spacing: -.02em;
+}
+.talant-directory ul { list-style: none; margin: 0; padding: 0; }
+.talant-directory a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-height: 44px;
+  color: #c4c3d2;
+  font-size: .95rem;
+  text-decoration: none;
+}
+.talant-directory a:hover, .talant-directory a:focus-visible {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.talant-directory a:focus-visible { outline: 2px solid white; outline-offset: 1px; }
+@media (max-width: 900px) {
+  .talant-stories {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(83%, 345px);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 3px;
+    scrollbar-width: thin;
+    scrollbar-color: #a99899 #f3eeec;
+    padding: 3px 3px 12px;
+  }
+  .talant-story { scroll-snap-align: start; }
+}
+@media (max-width: 800px) {
+  .talant-start__card { padding: 16px; min-height: 252px; }
+  .talant-start__stack { width: min(74%, 140px); margin-bottom: 7px; }
+  .talant-story > div { padding: 15px; }
+  .talant-start__card h3 { font-size: 1.17rem; }
+}
+@media (max-width: 680px) {
+  .talant-start { grid-template-columns: minmax(0, 1fr); }
+  .talant-story p, .talant-story a { font-size: .9rem; }
+  .talant-start__card { min-height: 180px; padding: 19px; }
+  .talant-start__card p { max-width: 36ch; padding-right: 16px; }
+  .talant-start__tags { width: 100%; max-width: none; flex-wrap: nowrap; padding: 18px 32px 0 0; }
+  .talant-start__tags span:last-child { margin-left: 0; }
+  .talant-start__stack { height: 58px; margin: auto 0 0; align-self: flex-start; }
+  .talant-start__group { align-self: flex-start; padding-bottom: 0; }
+  .talant-finish__inner { grid-template-columns: minmax(0, 1fr) minmax(50px, 19%); gap: 16px 8px; }
+  .talant-finish h2 { text-wrap: pretty; }
+  .talant-finish .tn-btn { grid-column: 1 / -1; justify-self: start; }
+  .talant-directory__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .talant-directory__inner > div:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 360px) {
+  .talant-compare { padding-inline: 12px; }
+  .talant-compare :is(td, th):last-child { padding-inline-start: 6px; }
+}

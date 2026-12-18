@@ -1,0 +1,22 @@
+<div data-entry-content>
+  <form class="pf-inline-form" data-inline-form data-entry-edit method="post" action="{{ action }}" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}{% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+    {% include 'students/entry_fields.html' with dialog=True %}
+    <p class="form-errors" data-inline-error role="alert" hidden></p>
+    <div class="pf-inline-commands">
+      {% if delete_url %}<button type="button" class="entry-remove tn-entry-remove" data-entry-delete aria-label="Удалить запись" title="Удалить запись"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7"/></svg><span>Удалить запись</span></button>{% endif %}
+      <button type="button" class="tn-btn tn-btn--secondary" data-entry-cancel>Отмена</button>
+      <button type="submit" class="tn-btn">Сохранить</button>
+    </div>
+  </form>
+  {% if delete_url %}
+  <form class="pf-inline-form" data-inline-form data-entry-confirm method="post" action="{{ delete_url }}" hidden>
+    {% csrf_token %}<p>«{{ entry.title }}»{% if entry.file or entry.external_url %} и прикреплённый материал будут удалены{% else %} исчезнет{% endif %} из портфолио.</p>
+    <p class="form-errors" data-inline-error role="alert" hidden></p>
+    <div class="pf-inline-commands">
+      <button type="button" class="tn-btn tn-btn--secondary" data-entry-back>Вернуться к записи</button>
+      <button type="submit" class="tn-btn">Удалить</button>
+    </div>
+  </form>
+  {% endif %}
+</div>

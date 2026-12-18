@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}{{ heading }} · TALANT NARXOZ{% endblock %}
+{% block content %}
+<section class="auth-card" data-account-notice>
+  <h1>{{ heading }}</h1>
+  <p>{{ body }}</p>
+  <div class="auth-links">
+    <a class="tn-btn" href="{% url 'accounts:login' %}{{ intent }}">Ко входу</a>
+    {% if request.resolver_match.url_name == 'reset' or request.resolver_match.kwargs.purpose == 'reset' %}
+      <a href="{% url 'accounts:reset' %}{{ intent }}">Запросить новое письмо</a>
+    {% elif request.resolver_match.url_name == 'register' or request.resolver_match.url_name == 'resend' or request.resolver_match.kwargs.purpose == 'verify' %}
+      <a href="{% url 'accounts:resend' %}{{ intent }}">Отправить подтверждение ещё раз</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

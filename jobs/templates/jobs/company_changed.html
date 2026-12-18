@@ -1,0 +1,9 @@
+{% extends "jobs/section.html" %}
+{% block title %}Доступ к компании изменился · TALANT NARXOZ{% endblock %}
+{% block workspace %}
+<section data-account-notice>
+  <h1>Доступ к компании изменился</h1>
+  <p>Пока форма была открыта, привязка аккаунта к компании изменилась. Откройте актуальный профиль для продолжения.</p>
+  <a class="tn-btn" href="{% url 'jobs:company_profile' %}">Открыть профиль компании</a>
+</section>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ person.full_name }} · TALANT NARXOZ{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'students/portfolio.css' %}">
+<link rel="stylesheet" href="{% static 'students/attachments.css' %}">
+<script defer src="{% static 'students/attachments.js' %}"></script>
+<link rel="stylesheet" href="{% static 'students/avatar.css' %}">
+<link rel="stylesheet" href="{% static 'students/editor.css' %}">
+{% if github_activity_url or owner %}
+<link rel="stylesheet" href="{% static 'students/github_activity.css' %}">
+<script defer src="{% static 'students/github_activity.js' %}"></script>
+{% endif %}
+{% if owner %}
+<link rel="stylesheet" href="{% static 'students/resume-import.css' %}">
+<link rel="stylesheet" href="{% static 'students/resume-entry-review.css' %}">
+<script defer src="{% static 'students/resume-launch.js' %}"></script>
+{% include 'students/entry_dialog_assets.html' %}
+{% endif %}
+{% endblock %}
+{% block content %}
+<div class="pf-wrap">
+  {% if owner %}{% url 'students:edit' as profile_editor %}{% endif %}
+  {% if from_catalog %}<a class="pf-back" href="{% url 'students:catalog' %}{% if catalog_query %}?{{ catalog_query }}{% endif %}#student-{{ person.pk }}">К каталогу студентов</a>{% endif %}
+  <header class="pf-identity">
+    {% include "students/avatar.html" with portrait_class="pf-avatar" size=96 %}
+    <div class="pf-identity-text">
+      <h1>{{ person.full_name }}</h1>
+      {% if owner %}<a class="portfolio-handle" href="{% url 'accounts:handle' %}" aria-label="@{{ person.user.handle }} — изменить никнейм">@{{ person.user.handle }}</a>
+      {% else %}<p class="portfolio-handle">@{{ person.user.handle }}</p>{% endif %}
+      {% if person.specialty %}<p class="pf-specialty">{{ person.specialty }}</p>{% endif %}
+      <ul class="pf-facts" aria-label="Образование и статус"><li>{{ person.faculty }}</li><li>{{ person.course }}</li><li>{{ person.get_search_status_display }}</li></ul>
+      {% if person.open_projects %}<p class="pf-meta">Открыт к проектам и соревнованиям университета</p>{% endif %}
+    </div>
+    {% if owner %}<div class="pf-head-action pf-identity-actions">
+      <a class="tn-btn" href="{% url 'students:edit' %}">Редактировать профиль</a>
+      <button type="button" class="tn-btn tn-btn--secondary pf-resume-action" data-resume-open data-owner="{{ person.pk }}" data-import-url="{% url 'students:resume_import' %}" data-entry-url="{% url 'students:resume_entry' %}" data-about-url="{% url 'students:resume_about' %}" data-dictionary-url="{% url 'students:resume_dictionary' %}" data-csrf="{{ csrf_token }}">Заполнить из резюме</button>
+    </div>{% endif %}
+  </header>
+  {% include "students/portfolio_cards.html" %}
+</div>
+{% endblock %}

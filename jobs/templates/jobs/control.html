@@ -1,0 +1,1 @@
+<form method="post" data-network-form data-notice-id="job-{{ job.pk }}" action="{% url 'jobs:action' job.pk action %}">{% csrf_token %}<button type="submit" class="tn-btn{% if action != 'publish' %} tn-btn--secondary{% endif %}" aria-describedby="job-{{ job.pk }}">{{ label }}</button></form>

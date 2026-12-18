@@ -1,0 +1,21 @@
+/* All content is visible before observation, during printing, and without JS. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .landing-arriving {
+    --landing-enter-distance: 14px;
+    animation: talant-section-enter 420ms cubic-bezier(.2, .65, .3, 1) backwards;
+  }
+  @keyframes talant-section-enter {
+    from { opacity: .18; transform: translateY(var(--landing-enter-distance)); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (max-width: 767px) {
+    .landing-arriving {
+      --landing-enter-distance: 8px;
+      animation-duration: 320ms;
+    }
+  }
+  .landing-arriving:focus-within, .landing-arriving:target { animation: none; }
+  .talant-path li::before { transition: background-color 220ms ease, box-shadow 220ms ease; }
+  .talant-path li[data-path-reached]::before { background-color: #a02a35; box-shadow: 0 0 0 5px #f6dce0; }
+  .talant-path li:has(+ li[data-path-reached]) { border-inline-start-color: #a02a35; }
+}

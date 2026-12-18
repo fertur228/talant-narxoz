@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ skill }} · Справочник навыков{% endblock %}
+{% block content %}
+<section class="skills-directory skills-detail" aria-labelledby="skill-title">
+  <a class="skills-back skills-return" href="{{ back_url }}">К списку навыков</a>
+  <h1 id="skill-title">{{ skill }}</h1>
+  <div class="skills-edit-layout">
+    <form id="skill-edit" method="post" class="skills-card" data-network-form novalidate>
+      {% csrf_token %}
+      {% include "fields.html" %}
+      <div class="skills-commands"><a class="skills-outline" href="{{ back_url }}">Отмена</a><button class="skills-action" type="submit">Сохранить</button></div>
+    </form>
+    <section class="skills-card skills-merge" aria-labelledby="merge-title">
+      <h2 id="merge-title">Объединение дублей</h2>
+      <p>Все упоминания текущего навыка перейдут в выбранную запись.</p>
+      <form id="skill-merge" method="post">{% csrf_token %}<input type="hidden" name="action" value="merge">
+        <div data-field="target" class="form-field{% if merge_error %} invalid{% endif %}"><label for="merge-target">Оставить навык</label>
+        <div class="skill-picker" data-skills data-search="{% url 'skills:search' %}" data-single="1" data-exclude="{{ skill.pk }}">
+          <div class="skill-chips"></div>
+          <select name="target" hidden multiple></select>
+          <input id="merge-target" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" placeholder="Начните вводить название" autocomplete="off" maxlength="255" aria-controls="merge-results" {% if merge_error %}aria-invalid="true" aria-describedby="merge-error" autofocus{% endif %}>
+          <small class="skill-status" aria-live="polite"></small>
+          <div class="skill-suggestions" id="merge-results" role="listbox" aria-label="Варианты навыков" hidden></div>
+        </div>
+        <div id="merge-error" class="form-errors" role="alert" {% if not merge_error %}hidden{% endif %}>{{ merge_error }}</div></div>
+        <button class="skills-outline" type="submit">Объединить навыки</button>
+      </form>
+    </section>
+  </div>
+</section>
+{% endblock %}

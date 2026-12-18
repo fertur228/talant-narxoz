@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ section.definition.title }} · {{ person.full_name }} · TALANT NARXOZ{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="{% static 'students/portfolio.css' %}">
+  {% if section.definition.kind %}<link rel="stylesheet" href="{% static 'students/attachments.css' %}">
+  <script defer src="{% static 'students/attachments.js' %}"></script>{% endif %}
+  {% if owner and section.definition.kind %}<link rel="stylesheet" href="{% static 'students/editor.css' %}">
+  {% include 'students/entry_dialog_assets.html' %}{% endif %}
+{% endblock %}
+{% block content %}
+<section class="pf-wrap pf-collection-page">
+  <a class="pf-back" href="{{ portfolio_url }}">К портфолио</a>
+  <p class="pf-meta">{{ person.full_name }}</p>
+  {% include 'students/collection_content.html' %}
+</section>
+{% endblock %}

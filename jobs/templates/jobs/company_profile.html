@@ -1,0 +1,40 @@
+{% extends "jobs/section.html" %}{% load static %}
+{% block head %}{{ block.super }}<link rel="stylesheet" href="{% static 'jobs/team.css' %}"><link rel="stylesheet" href="{% static 'students/editor.css' %}"><script defer src="{% static 'students/image_editor.js' %}"></script><script defer src="{% static 'students/editor.js' %}"></script>{% endblock %}
+{% block title %}{% if staff_edit %}Редактировать компанию{% elif partner %}Добавить партнёра{% else %}Профиль компании{% endif %} · TALANT NARXOZ{% endblock %}
+{% block workspace %}
+<div class="jobs-form-wrap">
+  {% if staff_edit or partner %}<a class="jobs-back" href="{% url 'jobs:companies' %}">К списку компаний</a>{% endif %}
+  <h1>{% if staff_edit %}Редактировать компанию{% elif partner %}Добавить партнёра{% else %}Профиль компании{% endif %}</h1>
+  {% if invitations %}<section class="tn-card team-invites"><h2>Приглашения в компании</h2>
+    {% for invite in invitations %}<article><div><strong>{{ invite.employer.name }}</strong>
+      {% if employer and employer.pk != invite.employer_id %}<p>Ваш аккаунт уже связан с другой компанией. Для смены обратитесь в университет.</p>{% endif %}
+    </div>
+    {% if not employer or employer.pk == invite.employer_id %}<form method="post" data-network-form action="{% url 'jobs:accept_invitation' invite.pk %}">{% csrf_token %}<button class="tn-btn" type="submit">Принять приглашение</button></form>{% endif %}</article>{% endfor %}
+  </section>{% endif %}
+  {% if partner %}<p>Для этой компании вы сможете публиковать вакансии от имени университета. Аккаунт представителя не требуется.</p>
+  {% elif staff_edit %}<p>{{ employer.name }}</p>
+  {% elif employer %}<div class="company-review"><strong>{{ employer.get_approval_display }}</strong>
+    {% if employer.approval == "pending" %}<p>Университет проверяет заявку. Уже можно готовить черновики вакансий.</p>{% elif employer.approval == "rejected" %}<p>Обновите сведения и сохраните профиль для повторного рассмотрения.</p>{% else %}<p>Вы можете публиковать вакансии для студентов.</p>{% endif %}
+  </div>{% elif not invitations %}<div class="tn-mascot-state tn-mascot-state--compact"><div class="tn-mascot-copy"><p>Заполните данные. Университет проверит заявку на публикацию вакансий.</p></div>{% include 'mascot.html' with pose='welcome' only %}</div>{% endif %}
+  <form method="post" novalidate enctype="multipart/form-data" class="jobs-form" data-network-form data-dirty-editor {% if form.errors %}data-bound-errors{% endif %}>
+    {% csrf_token %}{% if not partner and not staff_edit %}<input type="hidden" name="expected_employer" value="{{ employer.pk|default:'' }}">{% endif %}{{ form.request_key }}{% include "form_errors.html" %}
+    <section class="form-section" aria-labelledby="employer-title">
+      <h2 id="employer-title">О компании</h2>
+      <div class="form-section-fields">
+        {% if employer.logo %}{% url "jobs:logo" employer.pk as logo_url %}{% endif %}
+        {% include "students/image_editor.html" with field=form.logo clear_name="logo-clear" initial_url=logo_url initials=employer.initials subject="логотип" name_field="name" %}
+        {% include "field.html" with field=form.name %}{% include "field.html" with field=form.description %}
+      </div>
+    </section>
+    <section class="form-section" aria-labelledby="employer-contact">
+      <h2 id="employer-contact">Контакты</h2>
+      <div class="form-section-fields">{% include "field.html" with field=form.website %}{% include "field.html" with field=form.contact %}</div>
+    </section>
+    <div class="jobs-form-actions">
+      <span data-editor-state role="status"></span>
+      <button type="button" data-editor-revert class="job-quiet" hidden>Отменить</button>
+      <button class="tn-btn" data-editor-save type="submit">{% if staff_edit %}Сохранить изменения{% elif partner %}Добавить партнёра{% else %}Сохранить профиль{% endif %}</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

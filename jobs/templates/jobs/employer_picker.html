@@ -1,0 +1,24 @@
+{% with selected=form.selected_employer field=form.new_employer %}
+<div class="form-field{% if field.errors %} invalid{% endif %}" data-field="new_employer"
+     data-employer-picker data-search="{% url 'jobs:employer_search' %}"
+     {% if selected %}data-id="{{ selected.pk }}" data-name="{{ selected.name }}" data-description="{{ selected.description }}"
+       data-website="{{ selected.website }}" data-contact="{{ selected.contact }}"
+       {% if selected.logo %}data-logo="{% url 'jobs:logo' selected.pk %}"{% endif %}
+     {% endif %}>
+  <label for="{{ field.id_for_label }}">{{ field.label }}<span class="required-star" aria-hidden="true"> *</span></label>
+  {{ field }}{{ form.employer }}
+  <small class="help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</small>
+  <div class="form-errors" role="alert"{% if not field.errors %} hidden{% endif %}>{{ field.errors }}</div>
+  {% if form.employer_choices %}
+    <noscript>
+      <fieldset>
+        <legend>Уточните компанию</legend>
+        {% for option in form.employer_choices %}
+          <label><input type="radio" name="employer_choice" value="{{ option.pk }}">
+            {{ option.name }} · {% firstof option.website option.contact %} № {{ option.pk }}</label>
+        {% endfor %}
+      </fieldset>
+    </noscript>
+  {% endif %}
+</div>
+{% endwith %}

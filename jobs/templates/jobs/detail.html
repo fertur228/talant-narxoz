@@ -1,0 +1,55 @@
+{% extends "jobs/section.html" %}{% load static vacancy_text %}
+{% block head %}{{ block.super }}<link rel="stylesheet" href="{% static 'jobs/vacancy-detail.css' %}">{% endblock %}
+{% block title %}{{ job.title }} · TALANT NARXOZ{% endblock %}
+{% block workspace %}
+<a class="jobs-back tn-link" href="{{ back_url }}">К списку вакансий</a>
+<article class="vacancy-detail">
+  <header class="vacancy-hero">
+    <div class="vacancy-identity">
+      {% if job.employer.logo %}
+        <img class="employer-mark" alt="" width="48" height="48" src="{% url 'jobs:logo' job.employer_id %}">
+      {% else %}
+        <span class="employer-mark employer-initial" aria-hidden="true">{{ job.employer.name|first|upper }}</span>
+      {% endif %}
+      <span>{{ job.employer.name }}{% if job.employer.representative_id %}<small class="employer-handle">@{{ job.employer.representative.handle }}</small>{% endif %}</span>
+      {% if not live %}<span class="vacancy-type">{{ job.status_label }}</span>{% endif %}
+    </div>
+    <h1>{{ job.title }}</h1>
+    {% if job.intro %}<div class="vacancy-intro">{{ job.intro|vacancy_prose }}</div>{% endif %}
+    {% if live or editable %}<div class="vacancy-actions">
+      {% if live %}<a class="tn-btn" href="{{ job.apply_url }}" {% if job.channel != "email" %}target="_blank"{% endif %} rel="noopener noreferrer">Откликнуться</a><span>{{ job.get_channel_display }}</span>{% endif %}
+      {% if editable %}<a class="tn-link" href="{% url 'jobs:edit' job.pk %}">Редактировать</a>{% endif %}
+    </div>{% endif %}
+  </header>
+  <div class="vacancy-layout">
+    <aside class="vacancy-facts">
+      <h2>Коротко о вакансии</h2>
+      <dl>
+        <div><dt>Тип предложения</dt><dd>{{ job.get_kind_display }}</dd></div>
+        <div><dt>Занятость</dt><dd>{{ job.get_employment_display }}</dd></div>
+        <div><dt>Формат</dt><dd>{{ job.get_work_format_display }}</dd></div>
+        {% if job.city %}<div><dt>Город</dt><dd>{{ job.city }}</dd></div>{% endif %}
+        {% if job.salary %}<div><dt>Оплата</dt><dd>{{ job.salary }}</dd></div>{% endif %}
+        <div><dt>Отклик до</dt><dd><time datetime="{{ job.deadline|date:'Y-m-d' }}">{{ job.deadline|date:"j E Y" }}</time></dd></div>
+      </dl>
+    </aside>
+    <div class="vacancy-sections">
+      {% if job.company_about or job.employer.description or job.employer.website %}
+        <section class="vacancy-section"><h2>О компании</h2>
+          {% with about=job.company_about|default:job.employer.description %}{% if about %}{{ about|vacancy_prose }}{% endif %}{% endwith %}
+          {% if job.employer.website %}<a class="tn-link" href="{{ job.employer.website }}" target="_blank" rel="noopener noreferrer">Сайт компании</a>{% endif %}
+        </section>
+      {% endif %}
+      {% if job.tasks %}<section class="vacancy-section"><h2>Чем предстоит заниматься</h2>{{ job.tasks|vacancy_prose }}</section>{% endif %}
+      {% if job.requirements or job.skills.all %}
+        <section class="vacancy-section"><h2>Кого ищут</h2>
+          {% if job.requirements %}{{ job.requirements|vacancy_prose }}{% endif %}
+          {% if job.skills.all %}<div class="skill-tags" role="group" aria-label="Навыки">{% for skill in job.skills.all %}<span>{{ skill }}</span>{% endfor %}</div>{% endif %}
+        </section>
+      {% endif %}
+      {% if job.conditions %}<section class="vacancy-section"><h2>Условия</h2>{{ job.conditions|vacancy_prose }}</section>{% endif %}
+      {% if job.application_notes %}<section class="vacancy-section"><h2>Как откликнуться</h2>{{ job.application_notes|vacancy_prose }}</section>{% endif %}
+    </div>
+  </div>
+</article>
+{% endblock %}

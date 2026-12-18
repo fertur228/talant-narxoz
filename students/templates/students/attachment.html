@@ -1,0 +1,22 @@
+{% if token %}
+  {% url 'students:shared_asset' token entry.profile_id 'entry-preview' entry.pk as preview_url %}
+  {% url 'students:shared_asset' token entry.profile_id 'entry-view' entry.pk as view_url %}
+  {% url 'students:shared_asset' token entry.profile_id 'entry' entry.pk as download_url %}
+{% else %}
+  {% url 'students:asset' entry.profile_id 'entry-preview' entry.pk as preview_url %}
+  {% url 'students:asset' entry.profile_id 'entry-view' entry.pk as view_url %}
+  {% url 'students:asset' entry.profile_id 'entry' entry.pk as download_url %}
+{% endif %}
+<div class="pf-attachment">
+  <a class="pf-thumbnail" href="{{ view_url }}" target="_blank" rel="noopener noreferrer" tabindex="-1"
+     aria-label="{% if entry.is_pdf %}Первая страница PDF{% else %}Миниатюра изображения{% endif %} «{{ entry.title }}»">
+    <img src="{{ preview_url }}" loading="lazy" decoding="async" width="360" height="240"
+         alt="{% if entry.is_pdf %}Первая страница PDF{% else %}Изображение{% endif %} «{{ entry.title }}»">
+    <span class="pf-thumbnail-error" hidden>Предпросмотр недоступен</span>
+  </a>
+  <div class="pf-file-actions">
+    <a class="tn-link" href="{{ view_url }}" target="_blank" rel="noopener noreferrer"
+       aria-label="Посмотреть {% if entry.is_pdf %}PDF{% else %}изображение{% endif %} «{{ entry.title }}»">Посмотреть {% if entry.is_pdf %}PDF{% else %}изображение{% endif %}</a>
+    <a class="tn-link" href="{{ download_url }}" aria-label="Скачать файл «{{ entry.title }}»">Скачать файл</a>
+  </div>
+</div>

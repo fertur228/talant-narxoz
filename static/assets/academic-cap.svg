@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    svg { color: #991e1e; }
+    @media (prefers-color-scheme: dark) { svg { color: #ffe6e3; } }
+  </style>
+  <g fill="currentColor">
+    <path d="M1 11.5 16 4l15 7.5L16 19z"/>
+    <path d="M6 16.5 16 21.5l10-5v5c-2.8 2.9-6.6 4.5-10 5-3.4-.5-7.2-2.1-10-5z"/>
+    <path d="M28 15.5 30 14.5v7.4l1 3.1h-4l1-3.1z"/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Удалить запись · TALANT NARXOZ{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'students/editor.css' %}">{% endblock %}
+{% block content %}
+<div class="student-editor editor-confirm">
+  <h1>Удалить запись?</h1>
+  <form method="post" data-network-form>{% csrf_token %}
+    <div class="form-section"><h2>{{ entry.get_kind_display }}</h2><div class="form-section-fields">
+      <p>«{{ entry.title }}»{% if entry.file or entry.external_url %} и прикреплённый материал будут удалены{% else %} исчезнет{% endif %} из портфолио.</p>
+    </div></div>
+    <div class="editor-footer"><div class="editor-commands">
+      <a class="editor-command" href="{{ return_url }}">Отмена</a><button type="submit" class="editor-command primary-edit">Удалить</button>
+    </div></div>
+  </form>
+</div>
+{% endblock %}

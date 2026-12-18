@@ -1,0 +1,76 @@
+{% load static %}<!doctype html>
+<html lang="ru"{% block html_attributes %}{% endblock %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#991e1e">
+  <title>{% block title %}TALANT NARXOZ · Карьерный центр Нархоза{% endblock %}</title>
+  <link rel="icon" href="{% static 'assets/academic-cap.ico' %}" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="{% static 'assets/academic-cap.svg' %}" type="image/svg+xml" sizes="any">
+  {% include "theme.html" %}
+  <link rel="stylesheet" href="{% static 'notifications.css' %}">
+  <link rel="stylesheet" href="{% static 'skills/picker.css' %}">
+  <script defer src="{% static 'workspace.js' %}"></script>
+  <script defer src="{% static 'notifications.js' %}"></script>
+  <script defer src="{% static 'site.js' %}"></script>
+  <script defer src="{% static 'forms.js' %}"></script>
+  <script defer src="{% static 'skills/picker.js' %}"></script>
+  {% block head %}{% endblock %}
+</head>
+<body class="tn-ui"{% if user.is_authenticated %} data-workspace="{{ user.pk }}:{{ user.role }}"{% endif %}>
+<a href="#main" class="skip">К содержимому</a>
+<header class="site-header">
+  <div class="shell header-row">
+    <a class="brand" href="{% url 'home' %}" aria-label="TALANT NARXOZ — на главную">
+      <img src="{% static 'assets/talant-narxoz.png' %}" width="1072" height="368" alt="">
+    </a>
+    {% with area=request.resolver_match.namespace page=request.resolver_match.url_name %}
+    <div class="header-actions">
+      {% if user.is_authenticated %}
+      <a class="header-handle" href="{% url 'accounts:handle' %}" {% if page == 'handle' %}aria-current="page"{% endif %} aria-label="@{{ user.handle }} — изменить никнейм" title="@{{ user.handle }}">@{{ user.handle }}</a>
+      <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit" class="nav-login">Выйти</button></form>
+      {% else %}
+      <a class="nav-login" {% if page == 'login' %}aria-current="page"{% endif %} href="{% url 'accounts:login' %}">Войти</a>
+      <a class="tn-btn nav-signup" {% if page == 'register' and request.GET.role != 'company' %}aria-current="page"{% endif %} href="{% url 'accounts:register' %}">Регистрация</a>
+      {% endif %}
+    </div>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      Меню
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+      {% if user.role == 'university' %}
+      <a {% if area == 'students' %}aria-current="page"{% endif %} href="{% url 'students:catalog' %}">Студенты</a>
+      <a {% if page == 'companies' or page == 'partner_create' or page == 'representatives' or page == 'employer_edit' %}aria-current="page"{% endif %} href="{% url 'jobs:companies' %}">Компании</a>
+      <a {% if area == 'jobs' and page != 'companies' and page != 'partner_create' and page != 'representatives' and page != 'employer_edit' %}aria-current="page"{% endif %} href="{% url 'jobs:manage' %}">Вакансии</a>
+      <a {% if area == 'skills' and page != 'source' %}aria-current="page"{% endif %} href="{% url 'skills:manage' %}">Навыки</a>
+      {% elif user.role == 'company' %}
+      <a {% if area == 'students' and page != 'shared' %}aria-current="page"{% endif %} href="{% url 'students:catalog' %}">Студенты</a>
+      <a {% if area == 'jobs' and page != 'company_profile' %}aria-current="page"{% endif %} href="{% url 'jobs:manage' %}">Мои вакансии</a>
+      <a {% if page == 'company_profile' %}aria-current="page"{% endif %} href="{% url 'jobs:company_profile' %}">Профиль компании</a>
+      {% else %}
+      {% if not user.is_authenticated %}<a href="{% url 'home' %}#about-talant">О платформе</a>{% endif %}
+      <a {% if area == 'jobs' %}aria-current="page"{% endif %} href="{% if user.is_authenticated %}{% url 'jobs:board' %}{% else %}{% url 'accounts:login' %}?next=jobs{% endif %}">Вакансии</a>
+      {% if user.is_authenticated %}
+      <a {% if area == 'students' and page != 'shared' %}aria-current="page"{% endif %} href="{% url 'students:profile' %}">Мой профиль</a>
+      {% else %}
+      <a {% if page == 'register' and request.GET.role == 'company' %}aria-current="page"{% endif %} href="{% url 'accounts:register' %}?role=company">Компаниям</a>
+      <a class="mobile-signup" href="{% url 'accounts:register' %}" {% if page == 'register' and request.GET.role != 'company' %}aria-current="page"{% endif %}>Регистрация</a>
+      {% endif %}{% endif %}
+      {% if user.is_authenticated %}<a class="mobile-handle" {% if page == 'handle' %}aria-current="page"{% endif %} href="{% url 'accounts:handle' %}">Мой никнейм · @{{ user.handle }}</a>{% endif %}
+    </nav>
+    {% endwith %}
+  </div>
+</header>
+<div class="tn-notice-anchor">
+  <div id="notices" class="tn-notices" role="region" aria-label="Уведомления">{% for message in messages %}<div class="tn-toast" data-tn-flash data-type="{{ message.tags }}">{{ message }}</div>{% endfor %}</div>
+</div>
+<div id="tn-notice-live" class="visually-hidden"><div role="status" aria-atomic="false" aria-relevant="additions"></div><div role="alert" aria-atomic="false" aria-relevant="additions"></div></div>
+<main id="main" class="shell page-body" tabindex="-1">
+  {% block content %}{% endblock %}
+</main>
+<div class="visually-hidden" role="status" id="action-status"></div>
+<footer class="site-footer">
+  <div class="shell"><span><strong>Talant</strong> <span class="footer-dot">/</span> Университет Нархоз</span><a href="{% url 'skills:source' %}">Источник навыков</a></div>
+</footer>
+</body></html>

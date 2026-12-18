@@ -1,0 +1,12 @@
+{% extends "jobs/section.html" %}
+{% block title %}Продлить публикацию · TALANT NARXOZ{% endblock %}
+{% block workspace %}
+<div class="jobs-form-wrap jobs-compact-form">
+  <a href="{% url 'jobs:manage' %}" class="jobs-back tn-link">К списку вакансий</a>
+  <h1>Продлить публикацию</h1><p>{{ job.title }} · Текущий срок до {{ job.deadline|date:"j E Y" }}</p>
+  <form method="post" novalidate class="jobs-form" data-network-form>{% csrf_token %}{{ form.original_deadline }}{% include "form_errors.html" %}
+    {% include "field.html" with field=form.deadline %}
+    <div class="jobs-form-actions"><a href="{% url 'jobs:manage' %}" class="job-quiet">Отменить</a><button class="tn-btn" type="submit">Продлить</button></div>
+  </form>
+</div>
+{% endblock %}

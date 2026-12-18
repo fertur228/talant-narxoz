@@ -1,0 +1,7 @@
+<div data-portfolio-card="{{ section.slug }}" data-complete-collection>
+  <div class="pf-heading">
+    <h1>{{ section.definition.title }} <span class="pf-total">({{ section.count }})</span></h1>
+    {% include "students/collection_action.html" with full=True %}
+  </div>
+  <div class="pf-card">{% include "students/collection_items.html" with full=True %}</div>
+</div>

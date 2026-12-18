@@ -1,0 +1,87 @@
+#catalog, #company-directory { max-width: 1104px; margin: clamp(8px, 2.5vw, 32px) auto 32px; }
+#catalog .section-title { margin: 0 0 28px; color: var(--tn-ink); font-size: clamp(32px, 4vw, 52px); font-weight: 650; line-height: 1.08; letter-spacing: -.048em; }
+:is(#catalog, #company-directory) .toolbar { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto auto; align-items: center; padding: 9px; border: 1px solid #ccc7c3; border-radius: 18px; background: var(--tn-surface); box-shadow: 0 3px 12px #32252106; }
+:is(#catalog, #company-directory) .catalog-query { display: grid; align-content: center; gap: 3px; min-width: 0; min-height: 52px; padding: 4px 16px; border-radius: 9px; }
+:is(#catalog, #company-directory) .catalog-query + .catalog-query { border-inline-start: 1px solid var(--tn-line); border-start-start-radius: 0; border-end-start-radius: 0; }
+:is(#catalog, #company-directory) .catalog-query > span { font-size: .8125rem; font-weight: 600; line-height: 1.3; color: var(--tn-muted); }
+:is(#catalog, #company-directory) .catalog-query input { width: 100%; min-width: 0; min-height: 26px; margin: 0; padding: 0; border: 0; border-radius: 0; font: inherit; font-weight: 550; color: var(--tn-ink); background: transparent; }
+:is(#catalog, #company-directory) .catalog-query:focus-within { box-shadow: inset 0 0 0 2px var(--tn-primary); }
+:is(#catalog, #company-directory) .catalog-query input:focus-visible { outline: 0; box-shadow: none; }
+:is(#catalog, #company-directory) .catalog-submit, :is(#catalog, #company-directory) .catalog-filter-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-left: 8px; min-height: 44px; padding: 8px 16px; font: 600 .875rem/1.3 var(--tn-font); border-radius: var(--form-radius, 11px); transition: background var(--form-motion, 160ms ease-out), border-color var(--form-motion, 160ms ease-out); }
+:is(#catalog, #company-directory) .catalog-submit { color: white; background: var(--tn-primary); border: 1px solid var(--tn-primary); }
+:is(#catalog, #company-directory) .catalog-submit:hover { background: var(--tn-primary-hover); }
+:is(#catalog, #company-directory) .catalog-filter-button { color: var(--tn-ink); background: white; border: 1px solid var(--form-border, #a4a09b); }
+:is(#catalog, #company-directory) .catalog-filter-button:hover, :is(#catalog, #company-directory) .catalog-filter-button[aria-expanded="true"] { background: var(--form-soft, #f5f3f0); border-color: var(--tn-primary); color: var(--tn-primary); }
+:is(#catalog, #company-directory) .catalog-filter-icon { position: relative; width: 17px; height: 15px; background: linear-gradient(currentColor,currentColor) left 3px/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) left 11px/100% 1.5px no-repeat; }
+:is(#catalog, #company-directory) .catalog-filter-icon::before, :is(#catalog, #company-directory) .catalog-filter-icon::after { content: ""; position: absolute; width: 3px; height: 6px; background: currentColor; border-radius: 1px; }
+:is(#catalog, #company-directory) .catalog-filter-icon::before { top: 1px; left: 4px; }
+:is(#catalog, #company-directory) .catalog-filter-icon::after { top: 9px; right: 4px; }
+:is(#catalog, #company-directory) .catalog-badge { padding: 1px 5px; line-height: 1.3; border-radius: 5px; font-variant-numeric: tabular-nums; background: var(--tn-primary); color: white; }
+:is(#catalog, #company-directory) .catalog-panel { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px 32px; margin-top: 8px; padding: 20px 24px; border: 1px solid var(--tn-line); border-radius: 16px; background: var(--tn-surface); }
+:is(#catalog, #company-directory) fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+:is(#catalog, #company-directory) legend { margin-bottom: 8px; padding: 0; font-size: .875rem; font-weight: 600; }
+:is(#catalog, #company-directory) .catalog-choices { display: flex; flex-wrap: wrap; gap: 5px; }
+:is(#catalog, #company-directory) .catalog-choices label { display: inline-flex; position: relative; cursor: pointer; }
+:is(#catalog, #company-directory) .catalog-choices input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+:is(#catalog, #company-directory) .catalog-choices span { display: inline-flex; align-items: center; min-height: 44px; padding: 5px 11px; font-size: .875rem; border: 1px solid #c8c3bf; border-radius: 9px; }
+:is(#catalog, #company-directory) .catalog-choices input:checked + span { border-color: var(--tn-primary); background: #fbefec; color: var(--tn-primary-hover); font-weight: 600; }
+:is(#catalog, #company-directory) .catalog-choices input:focus-visible + span { outline: 2px solid var(--tn-primary); outline-offset: 2px; }
+#catalog .catalog-projects { grid-column: 1/-1; display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: .875rem; cursor: pointer; }
+#catalog .catalog-projects input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--tn-primary); }
+#catalog .catalog-specialty { display: grid; gap: 8px; font-size: .875rem; font-weight: 600; min-width: 0; }
+#catalog .catalog-specialty select { min-width: 0; width: 100%; min-height: 44px; padding: 8px; color: var(--tn-ink); border: 1px solid var(--tn-control-border); border-radius: 9px; background: var(--tn-surface); font: 400 .875rem/1.4 var(--tn-font); }
+:is(#catalog, #company-directory) .catalog-active { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+:is(#catalog, #company-directory) .catalog-chip, :is(#catalog, #company-directory) .catalog-reset, :is(#catalog, #company-directory) .catalog-pages a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: .875rem; font-weight: 550; overflow-wrap: anywhere; }
+:is(#catalog, #company-directory) .catalog-chip { padding: 6px 12px; border-radius: 9px; color: var(--tn-ink); background: var(--form-soft, #f5f3f0); text-decoration: none; }
+:is(#catalog, #company-directory) .catalog-chip:hover { color: var(--tn-primary); }
+:is(#catalog, #company-directory) .catalog-results-header, :is(#catalog, #company-directory) .catalog-pages { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 36px 0 8px; }
+:is(#catalog, #company-directory) .catalog-results-header h2 { margin: 0; font-size: 1.3125rem; font-weight: 650; line-height: 1.25; letter-spacing: -.035em; }
+#catalog #catalog-count, #company-directory .catalog-count { color: var(--tn-muted); font-size: .875rem; }
+#catalog .rows { margin: 0; padding: 0; list-style: none; }
+#catalog .rows:has(.student-frame-label) .student-frame { width: 7rem; }
+#catalog .student-frame:not([data-avatar-frame="none"]) .avatar { border-radius: 50%; }
+#catalog .row { display: grid; grid-template-columns: auto minmax(0,1.05fr) minmax(0,1fr) minmax(10rem, auto); gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--tn-line); overflow-wrap: anywhere; }
+#catalog .avatar { display: grid; place-items: center; object-fit: cover; width: 48px; height: 48px; border-radius: 15px; font-size: .9375rem; font-weight: 600; color: #834c43; background: #f0dfdb; }
+#catalog .row:nth-child(3n + 2) .avatar { color: #3c615c; background: #e0e9e7; }
+#catalog .row:nth-child(3n) .avatar { color: #625677; background: #e7e3ef; }
+#catalog .student-person { display: grid; justify-self: start; align-content: center; min-height: 44px; min-width: 0; text-decoration: none; color: var(--tn-ink); }
+#catalog .student-person:hover .student-name { color: var(--tn-primary); text-decoration: underline; text-underline-offset: .2em; }
+#catalog .student-name { font-size: 1rem; font-weight: 650; line-height: 1.3; }
+#catalog .student-meta, #catalog .student-skills, #catalog .student-availability { font-size: .875rem; line-height: 1.45; color: var(--tn-muted); }
+#catalog .student-availability small { display: block; margin-left: 13px; font: inherit; }
+#catalog .student-status { display: flex; align-items: center; gap: 7px; }
+#catalog .student-status::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #2c785a; }
+#catalog .student-status.inactive::before { background: #77746f; }
+#catalog .catalog-empty { padding: 24px 12px; border-bottom: 1px solid var(--tn-line); }
+#catalog .catalog-empty h3 { margin: 0; }
+#catalog .catalog-empty p { margin: 8px 0; }
+#catalog .catalog-pages { align-items: center; justify-content: flex-start; gap: 16px; }
+:is(#catalog, #company-directory) [hidden], :is(#catalog, #company-directory) .catalog-badge:empty { display: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(#catalog, #company-directory) .catalog-panel:not([hidden]) { animation: catalog-reveal var(--form-motion, 160ms ease-out); }
+  @keyframes catalog-reveal { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 800px) {
+  :is(#catalog, #company-directory) .catalog-panel { grid-template-columns: 1fr; }
+  #catalog .row { grid-template-columns: auto minmax(0,1fr) auto; gap: 3px 12px; }
+  #catalog .student-frame { grid-row: span 2; }
+  #catalog .student-skills { grid-column: 2; grid-row: 2; }
+  #catalog .student-availability { grid-column: 3; grid-row: 1 / span 2; }
+}
+@media (max-width: 560px) {
+  #catalog .section-title { margin-bottom: 20px; }
+  :is(#catalog, #company-directory) .toolbar { display: flex; flex-wrap: wrap; gap: 5px; }
+  :is(#catalog, #company-directory) .catalog-query { flex: 1 0 100%; padding: 4px 9px; }
+  :is(#catalog, #company-directory) .catalog-query + .catalog-query { border: 0; border-top: 1px solid var(--tn-line); }
+  :is(#catalog, #company-directory) .catalog-filter-button, :is(#catalog, #company-directory) .catalog-submit { flex: 1 1 6rem; margin: 0; }
+  :is(#catalog, #company-directory) .catalog-panel { padding: 16px; }
+  :is(#catalog, #company-directory) .catalog-results-header { margin-top: 24px; }
+  #catalog .row { grid-template-columns: auto minmax(0,1fr); align-items: start; }
+  #catalog .student-frame { grid-row: 1 / span 3; }
+  #catalog .avatar { width: 44px; height: 44px; }
+  #catalog .student-availability { grid-column: 2; grid-row: 3; }
+}
+#company-directory .catalog-panel { grid-template-columns: 1fr; }
+@media (min-width: 561px) {
+  #company-directory .toolbar { grid-template-columns: minmax(0, 1fr) auto auto; }
+}

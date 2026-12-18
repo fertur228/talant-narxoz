@@ -1,0 +1,5 @@
+<div class="tn-month-date">
+  {% for control in widget.subwidgets %}
+    <label><span>{% if forloop.first %}Месяц{% else %}Год{% endif %}</span>{% include control.template_name with widget=control %}</label>
+  {% endfor %}
+</div>

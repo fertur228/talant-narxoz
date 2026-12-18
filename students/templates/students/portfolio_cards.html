@@ -1,0 +1,44 @@
+{% load static %}
+{% if owner %}{% url 'students:edit' as profile_editor %}{% endif %}
+  <div class="pf-grid">
+    <div class="pf-stack">
+      {% if person.bio or owner %}<section class="pf-card" data-portfolio-card="about"><div class="pf-heading pf-section-title"><h2>О себе</h2>
+        {% include "students/section_edit.html" with href=profile_editor fragment='#id_bio' label='О себе' section_key='about' %}</div>
+        {% if person.bio %}<p>{{ person.bio|linebreaksbr }}</p>{% else %}<p class="pf-meta">Добавьте короткое описание в настройках профиля.</p>{% endif %}
+      </section>{% endif %}
+      {% include "students/collection_summary.html" with section=projects %}
+      {% include "students/collection_summary.html" with section=certificates %}
+    </div>
+    <aside class="pf-stack" aria-label="Навыки и контакты">
+      {% include "students/collection_summary.html" with section=skills %}
+      <section class="pf-card" data-portfolio-card="contacts"><div class="pf-heading pf-section-title"><h2>Контакты</h2>
+        {% include "students/section_edit.html" with href=profile_editor fragment='#id_linkedin' label='Контакты' section_key='contacts' %}</div>
+        {% if university_email %}<p class="pf-meta">Университетская почта</p><a class="pf-link" href="mailto:{{ university_email }}">{{ university_email }}</a>{% endif %}
+        <div class="pf-actions">
+          {% static 'assets/contact-icons.svg' as contact_icons %}
+          {% if person.linkedin %}<a class="pf-link pf-contact" href="{{ person.linkedin }}" rel="noreferrer noopener" target="_blank"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="{{ contact_icons }}#linkedin"></use></svg>LinkedIn</a>{% endif %}
+          {% if person.telegram %}<a class="pf-link pf-contact" href="{{ person.telegram }}" rel="noreferrer noopener" target="_blank"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="{{ contact_icons }}#telegram"></use></svg>Telegram</a>{% endif %}
+          {% if person.github %}<a class="pf-link pf-contact" href="{{ person.github }}" rel="noreferrer noopener" target="_blank"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="{{ contact_icons }}#github"></use></svg>GitHub</a>{% endif %}
+          {% if person.phone %}<a class="pf-link pf-contact" href="tel:{{ person.dial_number }}"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="{{ contact_icons }}#phone"></use></svg><span>{{ person.phone }}</span></a>{% endif %}
+          {% if person.contact_email %}<a class="pf-link pf-contact" href="mailto:{{ person.contact_email|urlencode:'@+' }}"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="{{ contact_icons }}#contact_email"></use></svg><span>{{ person.contact_email }}</span></a>{% endif %}
+        </div>
+        {% if not university_email and not person.github and not person.telegram and not person.linkedin and not person.phone and not person.contact_email %}<p class="pf-meta">Контакты пока не указаны.</p>{% endif %}
+      </section>
+      {% if owner %}<section class="pf-card pf-sharing" data-portfolio-card="sharing"><div class="pf-heading pf-section-title"><h2>Доступ к профилю</h2>
+        {% include "students/section_edit.html" with href='#profile-sharing-switch' label='Доступ к профилю' section_key='sharing' %}</div>
+        {% if share_url %}<p>Портфолио и материалы видны всем, у кого есть ссылка.</p>
+          <label class="pf-field"><span>Публичная ссылка</span><input type="url" readonly value="{{ share_url }}" onfocus="this.select()"></label>
+          <a class="pf-link" href="{{ share_url }}" target="_blank" rel="noreferrer">Открыть портфолио</a>
+        {% else %}<p>Ваш профиль виден вам, сотрудникам университета и компаниям, подтвердившим почту.</p>{% endif %}
+        <form method="post" data-network-form data-notice-id="profile-sharing" action="{% url 'students:sharing' %}">{% csrf_token %}
+          <input type="hidden" name="enabled" value="{% if share_url %}0{% else %}1{% endif %}">
+          <button id="profile-sharing-switch" class="pf-toggle" role="switch" aria-checked="{% if share_url %}true{% else %}false{% endif %}" type="submit"><span aria-hidden="true"></span>Разрешить просмотр по ссылке</button>
+        </form>
+      </section>{% endif %}
+    </aside>
+  </div>
+  {% if github_login and github_activity_url %}{% include "students/github_activity.html" %}
+  {% elif owner %}<section class="pf-card pf-github-empty" data-portfolio-card="github"><div class="pf-heading pf-section-title"><h2>Активность на GitHub</h2>
+    {% include "students/section_edit.html" with href=profile_editor fragment='#id_github' label='Активность на GitHub' section_key='github' %}</div>
+    <p class="pf-meta">Добавьте ссылку на GitHub, чтобы показать календарь вкладов.</p>
+  </section>{% endif %}

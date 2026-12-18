@@ -1,0 +1,62 @@
+{% extends "jobs/section.html" %}{% load static %}
+{% block head %}{{ block.super }}
+  <link rel="stylesheet" href="{% static 'jobs/vacancy-detail.css' %}">
+  {% if form.university %}<link rel="stylesheet" href="{% static 'jobs/employer-picker.css' %}">{% endif %}
+  {% if form.employer and not job %}<link rel="stylesheet" href="{% static 'jobs/vacancy-paste.css' %}">{% endif %}
+  <script defer src="{% static 'students/editor.js' %}"></script>
+  <script defer src="{% static 'jobs/vacancy-editor.js' %}"></script>
+{% endblock %}
+{% block title %}{% if job %}Редактирование вакансии{% else %}Новая вакансия{% endif %} · TALANT NARXOZ{% endblock %}
+{% block workspace %}
+<div class="jobs-form-wrap">
+  <a href="{% url 'jobs:manage' %}" class="jobs-back tn-link">К списку вакансий</a>
+  <h1>{% if job %}Редактирование вакансии{% else %}Новая вакансия{% endif %}</h1>
+  <form method="post" novalidate data-network-form data-vacancy-editor
+    {% if employer %}data-employer="{{ employer.name }}" data-description="{{ employer.description }}" data-website="{{ employer.website }}"
+      {% if employer.logo %}data-logo="{% url 'jobs:logo' employer.pk %}"{% endif %}
+    {% endif %}
+    {% if job %}data-dirty-editor{% endif %}{% if form.errors %} data-bound-errors{% endif %} class="jobs-form">
+    {% csrf_token %}{% if not form.university %}<input type="hidden" name="expected_employer" value="{{ employer.pk|default:'' }}">{% endif %}{% if job %}{{ form.revision }}{% else %}{{ form.request_key }}{% endif %}{% include "form_errors.html" %}
+    {% if form.conflict %}<a href="{% url 'jobs:edit' job.pk %}" target="_blank" rel="noopener">Открыть актуальную версию</a>{% endif %}
+    {% if form.employer and not job %}<div data-vacancy-paste></div>{% endif %}
+    <section class="form-section" aria-labelledby="job-role-heading">
+      <h2 id="job-role-heading">Вакансия</h2>
+      <div class="form-section-fields">
+        {% include "field.html" with field=form.title %}
+        {% if form.university %}{% include "jobs/employer_picker.html" %}{% endif %}
+        {% include "field.html" with field=form.kind %}
+        {% include "field.html" with field=form.intro %}
+        {% include "field.html" with field=form.company_about %}
+      </div>
+    </section>
+    <section class="form-section" aria-labelledby="job-tasks-heading">
+      <h2 id="job-tasks-heading">Задачи и требования</h2>
+      <div class="form-section-fields">
+        {% include "field.html" with field=form.tasks %}{% include "field.html" with field=form.requirements %}
+        {% include "field.html" with field=form.skills %}
+      </div>
+    </section>
+    <section class="form-section" aria-labelledby="job-offer-heading">
+      <h2 id="job-offer-heading">Условия работы</h2>
+      <div class="form-section-fields">
+        {% include "field.html" with field=form.employment %}{% include "field.html" with field=form.work_format %}
+        {% include "field.html" with field=form.city %}{% include "field.html" with field=form.salary %}
+        {% include "field.html" with field=form.conditions %}
+      </div>
+    </section>
+    <section class="form-section" aria-labelledby="job-apply-heading">
+      <h2 id="job-apply-heading">Отклик и публикация</h2>
+      <div class="form-section-fields">
+        {% include "field.html" with field=form.channel %}{% include "field.html" with field=form.destination %}
+        {% include "field.html" with field=form.application_notes %}
+        {% include "field.html" with field=form.deadline %}
+      </div>
+    </section>
+    <div class="jobs-form-actions">
+      <button type="button" class="job-quiet" data-vacancy-preview hidden>Предпросмотр</button>
+      {% if job %}<span data-editor-state role="status"></span><button type="button" data-editor-revert class="job-quiet" hidden>Отменить</button>{% else %}<a class="job-quiet" href="{% url 'jobs:manage' %}">Отменить</a>{% endif %}
+      <button class="tn-btn" type="submit" {% if job %}data-editor-save{% endif %}>{% if job %}Сохранить изменения{% else %}Создать черновик{% endif %}</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

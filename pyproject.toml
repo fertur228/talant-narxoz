@@ -1,0 +1,41 @@
+[project]
+name = "talant-narxoz"
+version = "1.0.0"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+  "Django>=5.2.8,<5.3",
+  "Pillow>=12,<14",
+  "python-dotenv>=1,<2",
+  "whitenoise>=6.8,<7",
+  "gunicorn>=23,<27",
+  "pypdf>=6,<8",
+  "pypdfium2>=5.15.2,<6",
+  "psycopg[binary]>=3.1.12,<4",
+  "django-storages[s3]>=1.14.6,<2",
+]
+
+[dependency-groups]
+dev = ["playwright>=1.51,<2", "ruff>=0.12,<1"]
+
+[tool.ruff]
+line-length = 110
+extend-exclude = ["**/migrations"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+package = false
+
+[tool.hatch.build]
+exclude = ["**/__pycache__", "**/*.pyc", "**/node_modules", "**/.wrangler", "edge-site/dist", "supabase/.temp", "supabase/.branches", "**/*.env", "**/.dev.vars*"]
+
+[tool.hatch.build.targets.wheel]
+only-include = ["accounts", "config", "jobs", "skills", "students", "static", "templates", "manage.py"]
+
+[tool.hatch.build.targets.sdist]
+include = ["accounts", "config", "jobs", "skills", "students", "static", "templates", "manage.py", ".env.example", "uv.lock", "Dockerfile", "compose.yaml", "deploy", "edge-site", "supabase", "checks", "README.md", "AGENTS.md", "DESIGN.md", "preview.html", "forms.html", "design-reference", ".dockerignore", ".python-version"]

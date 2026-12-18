@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Студенты · TALANT NARXOZ{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'students/catalog.css' %}">
+<link rel="stylesheet" href="{% static 'students/avatar.css' %}">
+<script src="{% static 'catalog-filters.js' %}" defer></script>
+<script src="{% static 'students/catalog.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+<section id="catalog" aria-labelledby="catalog-title">
+  <h1 class="section-title" id="catalog-title">Студенты</h1>
+  <form method="get" role="search" aria-label="Поиск студентов" data-network-form id="catalog-search">
+    <div class="toolbar">
+      <label class="catalog-query"><span>Имя студента или никнейм</span><input id="catalog-name" name="name" type="search" placeholder="Фамилия или @никнейм" value="{{ filters.name }}" autocomplete="off"></label>
+      <label class="catalog-query"><span>Навык</span><input id="catalog-skill" name="skill" type="search" placeholder="Например, Python" value="{{ filters.skill }}" autocomplete="off"></label>
+      <button class="catalog-filter-button" type="button" aria-controls="catalog-filters" aria-expanded="false" hidden>
+        <span class="catalog-filter-icon" aria-hidden="true"></span>Фильтры<span class="catalog-badge" data-search-part="catalog-badge">{% if filter_count %}{{ filter_count }}{% endif %}</span>
+      </button>
+      <button class="catalog-submit" type="submit">Найти</button>
+    </div>
+    <div class="catalog-panel" id="catalog-filters">
+      <fieldset><legend>Курс</legend><div class="catalog-choices">
+        <label><input type="radio" name="course" value="" {% if not filters.course %}checked{% endif %}><span>Все курсы</span></label>
+        {% for course in courses %}<label><input type="radio" name="course" value="{{ course.pk }}" {% if course.pk|stringformat:'s' == filters.course %}checked{% endif %}><span>{{ course }}</span></label>{% endfor %}
+      </div></fieldset>
+      <fieldset><legend>Статус поиска</legend><div class="catalog-choices">
+        <label><input type="radio" name="status" value="" {% if not filters.status %}checked{% endif %}><span>Все статусы</span></label>
+        {% for key, label in statuses %}<label><input type="radio" name="status" value="{{ key }}" {% if filters.status == key %}checked{% endif %}><span>{{ label }}</span></label>{% endfor %}
+      </div></fieldset>
+      <div class="catalog-specialty"><label for="catalog-specialty">Специальность</label>
+        <select name="specialty" id="catalog-specialty">
+          <option value="">Все специальности</option>
+          {% for specialty in specialties %}<option value="{{ specialty.pk }}"{% if specialty.pk|stringformat:'s' == filters.specialty %} selected{% endif %}>{{ specialty }}</option>{% endfor %}
+        </select>
+      </div>
+      <label class="catalog-projects"><input type="checkbox" name="projects" value="1" {% if filters.projects == "1" %}checked{% endif %}> Открыты к проектам университета</label>
+    </div>
+  </form>
+  <div data-search-part="catalog-chips">{% if chips %}<div class="catalog-active" id="catalog-applied" aria-label="Применённые условия">
+    {% for chip in chips %}<a class="catalog-chip" aria-label="Снять условие «{{ chip.label }}»" href="{% url 'students:catalog' %}{% if chip.query %}?{{ chip.query }}#catalog-applied{% else %}#catalog-name{% endif %}">{{ chip.label }} <span aria-hidden="true">×</span></a>{% endfor %}
+    <a class="catalog-reset" href="{% url 'students:catalog' %}#catalog-name">Сбросить всё</a>
+  </div>{% endif %}</div>
+  <div data-search-part="catalog-results"><header class="catalog-results-header"><h2>Результаты поиска</h2><span id="catalog-count" data-search-summary role="status">{{ count_label }}</span></header>
+  {% if page %}
+  <ul class="rows" id="catalog-results">
+    {% for person in page %}<li class="row" id="student-{{ person.pk }}">
+      {% include "students/avatar.html" with portrait_class="avatar" size=48 lazy=True %}
+      <a class="student-person" data-portfolio data-return="{% url 'students:catalog' %}{% if catalog_query %}?{{ catalog_query }}{% endif %}#student-{{ person.pk }}" href="{% url 'students:detail' person.pk %}{% if catalog_query %}?{{ catalog_query }}{% endif %}">
+        <span class="visually-hidden">Открыть портфолио · </span><strong class="student-name">{{ person.full_name }}</strong>
+        <span class="student-meta">@{{ person.user.handle }}</span>
+        <span class="student-meta">{{ person.course }} · {{ person.faculty }}{% if person.specialty %} · {{ person.specialty }}{% endif %}</span>
+      </a>
+      <span class="student-skills">{{ person.skill_preview|join:" · " }}</span>
+      <div class="student-availability"><span class="student-status{% if person.search_status == 'none' %} inactive{% endif %}">{{ person.get_search_status_display }}</span>
+      {% if person.open_projects %}<small>Открыт к проектам</small>{% endif %}</div>
+    </li>{% endfor %}
+  </ul>
+  {% else %}<section class="catalog-empty tn-mascot-state">
+    <div class="tn-mascot-copy">
+      {% if chips %}<h3>Студенты не найдены</h3><p>Попробуйте другой запрос или снимите фильтры.</p><a class="catalog-reset" href="{% url 'students:catalog' %}#catalog-name">Сбросить поиск</a>
+      {% else %}<h3>Каталог пока пуст</h3><p>Здесь появятся студенты, которые заполнили профиль.</p>{% endif %}
+    </div>
+    {% if chips %}{% include 'mascot.html' with pose='search' only %}{% else %}{% include 'mascot.html' with pose='welcome' only %}{% endif %}
+  </section>{% endif %}
+  {% if page.has_other_pages %}<nav class="catalog-pages" aria-label="Страницы каталога">
+    {% if page.has_previous %}<a href="?{% if params %}{{ params }}&amp;{% endif %}page={{ page.previous_page_number }}">Назад</a>{% endif %}
+    <span>Страница {{ page.number }} из {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a href="?{% if params %}{{ params }}&amp;{% endif %}page={{ page.next_page_number }}">Далее</a>{% endif %}
+  </nav>{% endif %}</div>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru"PAGE_ATTRIBUTES><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#991e1e">
+<title>Talant — карьера и портфолио студентов Нархоза</title>
+<meta name="description" content="Карьерная платформа Университета Нархоз. Студентам — портфолио, вакансии и стажировки. Компаниям и университету — поиск людей для своих команд.">
+<link rel="icon" href="/static/assets/academic-cap.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/static/assets/academic-cap.svg" type="image/svg+xml" sizes="any">
+<script>
+// Set the presentation state before the guest links can be painted.
+let guestHome = false;
+try { guestHome = location.pathname === '/' && localStorage.getItem('tn-careers-auth') === null; } catch {}
+if (!guestHome) {
+  document.documentElement.classList.remove('tn-landing-page');
+  document.documentElement.classList.add('tn-nav-pending');
+}
+</script>
+<link rel="stylesheet" href="APP_STYLES">
+<!-- landing assets -->
+<script defer src="/static/notifications.js"></script><script type="module" src="APP_MODULE"></script><script defer src="/static/site.js"></script></head>
+<body class="tn-ui"><a href="#main" class="skip">К содержимому</a>
+<header class="site-header"><div class="shell header-row"><a class="brand" href="/" aria-label="TALANT NARXOZ — на главную"><img src="/static/assets/talant-narxoz.png" width="1072" height="368" alt=""></a>
+<div class="header-actions"><a href="/accounts/login/" class="nav-login">Войти</a><!-- signup action --></div>
+<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" hidden>Меню</button><nav class="site-nav" id="site-nav" aria-label="Основная навигация"><a href="/#about-talant">О платформе</a><a href="/accounts/login/?next=jobs">Вакансии</a><!-- company navigation --></nav></div></header>
+<div class="tn-notice-anchor"><div id="notices" class="tn-notices" role="region" aria-label="Уведомления"></div></div>
+<div id="tn-notice-live" class="visually-hidden"><div role="status" aria-atomic="false" aria-relevant="additions"></div><div role="alert" aria-atomic="false" aria-relevant="additions"></div></div>
+<main id="main" tabindex="-1" class="shell page-body">
+<!-- page content -->
+</main><footer class="site-footer"><div class="shell"><span><strong>Talant</strong> / Университет Нархоз</span><a href="/skills/source/">Источник навыков</a></div></footer></body></html>

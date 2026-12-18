@@ -1,0 +1,36 @@
+{% extends "jobs/section.html" %}{% load static %}
+{% block title %}Представители · {{ company.name }} · TALANT NARXOZ{% endblock %}
+{% block head %}{{ block.super }}<link rel="stylesheet" href="{% static 'jobs/team.css' %}">{% endblock %}
+{% block workspace %}
+<a class="jobs-back tn-link" href="{% url 'jobs:companies' %}#employer-{{ company.pk }}">К списку компаний</a>
+<h1>Представители</h1>
+<p class="team-company">{{ company.name }}</p>
+<div class="team-layout">
+  <section class="tn-card">
+    <h2>Пригласить представителя</h2>
+    <p>Приглашение появится в профиле компании после входа с этой почтой. Для нового аккаунта сначала нужна регистрация.</p>
+    <form method="post" data-network-form class="team-invite-form" novalidate>
+      {% csrf_token %}{% include "field.html" with field=form.email %}
+      <button class="tn-btn" type="submit">Создать приглашение</button>
+    </form>
+    <a class="tn-link" href="{% url 'accounts:register' %}?role=company">Страница регистрации компании</a>
+  </section>
+  <div class="team-lists">
+    <section class="tn-card"><h2>Действующие представители</h2>
+      <ul>{% for member in members %}<li>
+        <span>{{ member.user.email }}</span>
+        <form method="post" data-network-form action="{% url 'jobs:remove_member' company.pk member.pk %}">{% csrf_token %}
+          <button type="submit" class="job-quiet" aria-label="Отозвать доступ у {{ member.user.email }}">Отозвать доступ</button>
+        </form>
+      </li>{% empty %}<li>Представителей пока нет.</li>{% endfor %}</ul>
+    </section>
+    <section class="tn-card"><h2>Ожидают принятия</h2><ul>
+      {% for invite in invitations %}<li><span>{{ invite.email }}</span>
+        <form method="post" data-network-form action="{% url 'jobs:revoke_invitation' company.pk invite.pk %}">{% csrf_token %}
+          <button type="submit" class="job-quiet" aria-label="Отозвать приглашение для {{ invite.email }}">Отозвать приглашение</button>
+        </form>
+      </li>{% empty %}<li>Ожидающих приглашений нет.</li>{% endfor %}</ul>
+    </section>
+  </div>
+</div>
+{% endblock %}

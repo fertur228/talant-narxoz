@@ -1,0 +1,14 @@
+<section class="pf-card pf-collection-summary" id="{{ section.slug }}" data-portfolio-card="{{ section.slug }}" tabindex="-1" aria-labelledby="heading-{{ section.slug }}">
+  <div class="pf-heading pf-section-title">
+    <h2 id="heading-{{ section.slug }}">{{ section.definition.title }} <span class="pf-total">({{ section.count }})</span></h2>
+    {% if owner %}
+      {% if section.slug == "skills" %}
+        {% include "students/section_edit.html" with href=profile_editor fragment='#id_skills' label=section.definition.title section_key=section.slug %}
+      {% else %}
+        {% include "students/collection_action.html" %}
+      {% endif %}
+    {% endif %}
+  </div>
+  {% include "students/collection_items.html" %}
+  {% if section.count %}<div class="pf-actions"><a class="pf-all" href="{{ section.url }}" aria-label="{{ section.definition.all_label }}">Показать все<span aria-hidden="true"> →</span></a></div>{% endif %}
+</section>

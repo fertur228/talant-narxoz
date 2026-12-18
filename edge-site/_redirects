@@ -1,0 +1,13 @@
+/favicon.ico   /static/assets/academic-cap.ico  200
+/accounts/*    /shell/  200
+/students/*    /shell/  200
+/jobs/*        /shell/  200
+/p/*           /shell/  200
+/skills/*      /shell/  200
+/university/*  /shell/  200
+/accounts      /shell/  200
+/students      /shell/  200
+/jobs          /shell/  200
+/p             /shell/  200
+/skills        /shell/  200
+/university    /shell/  200

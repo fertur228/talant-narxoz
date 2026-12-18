@@ -1,0 +1,25 @@
+.pl-board .pf-entry-add {
+  position: absolute;
+  inset-block-start: var(--pl-grip-inset);
+  inset-inline-end: var(--pl-grip-inset);
+}
+.inline-entry-form [data-form-feedback]:empty { display: none; }
+.inline-entry-form .form-section,
+.inline-entry-form .form-section-fields,
+.inline-entry-fields { display: grid; min-width: 0; gap: var(--tn-s4); }
+.inline-entry-fields {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
+  margin: 0;
+  border: 0;
+  gap: var(--tn-s6);
+}
+.inline-entry-fields .form-section { grid-template-columns: minmax(0, 1fr); padding: 0; border: 0; }
+.inline-entry-fields .form-section + .form-section { border-top: 1px solid var(--tn-line); padding-top: var(--tn-s5, 20px); }
+.inline-entry-fields .form-section h3 { margin: 0; font-size: 1rem; }
+.inline-entry-fields .editor-course { margin: 0; padding: 0; min-width: 0; border: 0; }
+.inline-entry-actions [data-delete] { margin-inline-end: auto; color: var(--tn-primary); }
+@media (max-width: 480px) {
+  .inline-entry-actions .editor-command { padding-inline: 10px; }
+  .inline-entry-actions [data-delete] { padding-inline: 4px; border-color: transparent; }
+}

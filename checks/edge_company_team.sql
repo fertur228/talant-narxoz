@@ -1,0 +1,143 @@
+-- A complete synthetic team; all rows, including Auth accounts, roll back.
+begin;
+create function pg_temp.denied(statement text,expected text default '42501') returns void language plpgsql as $$
+begin
+  begin execute statement; exception when others then if sqlstate=expected then return; end if; raise; end;
+  raise exception 'Expected rejection (%) for %', expected,statement;
+end $$;
+do $test$
+declare
+  staff uuid:=gen_random_uuid(); primary_user uuid:=gen_random_uuid(); member uuid:=gen_random_uuid(); viewer uuid:=gen_random_uuid();
+  student uuid:=gen_random_uuid(); outsider uuid:=gen_random_uuid(); pending_id uuid; partner_id uuid:=gen_random_uuid();
+  account_data jsonb:='{"talant_app":"talant","talant_role":"company"}'; email text:=member||'@example.org';
+  draft uuid:=gen_random_uuid(); live_job uuid:=gen_random_uuid(); staff_job uuid:=gen_random_uuid();
+  invitation uuid; other_invite uuid; profile_image uuid:=gen_random_uuid(); logo uuid:=gen_random_uuid(); company_profile jsonb;
+  data jsonb:=jsonb_build_object('title','Вакансия','tasks','Задачи','requirements','Требования','kind','job','work_format','remote',
+    'employment','part','channel','email','destination','test@example.org','deadline',current_date+30);
+begin
+  insert into auth.users(id,email,email_confirmed_at,raw_app_meta_data,raw_user_meta_data) values
+    (staff,staff||'@example.org',now(),'{"talant_staff":true}','{}'),(primary_user,primary_user||'@example.org',now(),'{}',account_data),
+    (viewer,viewer||'@example.org',now(),'{}',account_data),(outsider,outsider||'@example.org',now(),'{}',account_data),
+    (student,student||'@narxoz.kz',now(),'{}','{"talant_app":"talant","talant_role":"student"}');
+  insert into public.tn_files(id,owner_id,kind,display_name,mime_type,size_bytes) values
+    (profile_image,student,'avatar','Фото.png','image/png',120),(logo,primary_user,'logo','Компания.png','image/png',112);
+  set local role authenticated;
+  perform set_config('request.jwt.claim.sub',student::text,true);
+  perform public.tn_save_student(jsonb_build_object('full_name','Тест '||student,'course',1,'faculty','ШЦТ','handle',public.tn_my_handle(),'avatar_id',profile_image),'{}');
+  perform pg_temp.denied('select public.tn_my_company_invites()');
+  perform set_config('request.jwt.claim.sub',primary_user::text,true);
+  company_profile:=jsonb_build_object('name','Компания тестов','description','Описание','contact','Отдел кадров','logo_id',logo);
+  pending_id:=public.tn_save_employer(null,company_profile);
+  perform public.tn_save_job(draft,data,'{}',true);
+  perform public.tn_save_job(live_job,data,'{}',true);
+  perform pg_temp.denied(format('select public.tn_company_team(%L)',pending_id));
+  perform pg_temp.denied(format('select public.tn_invite_representative(%L,%L)',pending_id,email));
+  perform pg_temp.denied('select * from public.tn_company_members');
+  perform pg_temp.denied('select * from public.tn_company_invites');
+  perform set_config('request.jwt.claim.sub',staff::text,true);
+  assert public.tn_company_team(pending_id)->'members'->0 @> jsonb_build_object('id',primary_user,'primary',true);
+  perform public.tn_save_employer(partner_id,'{"name":"Партнёр команды","description":"Партнёр","contact":"Университет"}',true);
+  invitation:=public.tn_invite_representative(pending_id,upper('  '||email||'  '));
+  assert public.tn_invite_representative(pending_id,email)=invitation;
+  assert public.tn_company_team(pending_id)->'invites'->0->>'email'=email;
+  perform public.tn_save_job(staff_job,data||jsonb_build_object('employer_id',pending_id),'{}',true);
+  perform set_config('request.jwt.claim.sub',outsider::text,true);
+  assert public.tn_my_company_invites()='[]'::jsonb;
+  perform pg_temp.denied(format('select public.tn_accept_company_invite(%L)',invitation));
+  perform pg_temp.denied(format('select public.tn_cancel_company_invite(%L)',invitation));
+  reset role;
+  -- The invitation existed before this email was registered. Even a matching unconfirmed account cannot accept.
+  insert into auth.users(id,email,raw_app_meta_data,raw_user_meta_data) values(member,email,'{}',account_data);
+  perform set_config('request.jwt.claim.sub',member::text,true); set local role authenticated;
+  perform pg_temp.denied(format('select public.tn_accept_company_invite(%L)',invitation));
+  reset role;update auth.users set email_confirmed_at=now() where id=member;set local role authenticated;
+  assert public.tn_my_company_invites()->0 @> jsonb_build_object('id',invitation,'employer_id',pending_id);
+  assert public.tn_companies('mine')->>'total'='0';
+  assert public.tn_accept_company_invite(invitation)=pending_id;
+  perform pg_temp.denied(format('select public.tn_accept_company_invite(%L)',invitation));
+  assert public.tn_my_company_invites()='[]'::jsonb;
+  assert not public.tn_approved_company(member);
+  assert public.tn_companies('mine')->'items'->0->>'approval'='pending';
+  assert public.tn_jobs('manage',draft)->'items'->0->>'can_edit'='true';
+  assert public.tn_jobs('manage',staff_job)->'items'->0->>'can_edit'='false';
+  perform pg_temp.denied(format('select public.tn_save_job(%L,%L,%L)',staff_job,data,'{}'));
+  perform pg_temp.denied(format('select public.tn_job_action(%L,%L)',staff_job,'close'));
+  perform pg_temp.denied(format('select public.tn_job_action(%L,%L)',live_job,'publish'));
+  perform pg_temp.denied(format('select public.tn_remove_representative(%L,%L)',pending_id,primary_user));
+  assert public.tn_student_profile(student) is null;
+  perform public.tn_save_employer(pending_id,company_profile||'{"contact":"Изменено коллегой"}');
+  perform set_config('request.jwt.claim.sub',staff::text,true);
+  perform public.tn_update_company(pending_id,'{"description":"Новый текст университета","website":"https://example.org"}');
+  perform set_config('request.jwt.claim.sub',member::text,true);
+  perform public.tn_patch_own_company(pending_id,'{"contact":"Новый контакт","website":""}');
+  assert public.tn_companies('mine')->'items'->0 @> jsonb_build_object('description','Новый текст университета',
+    'contact','Новый контакт','website','','logo_id',logo);
+  perform pg_temp.denied(format('select public.tn_patch_own_company(%L,%L)',partner_id,'{"contact":"Чужой контакт"}'));
+  perform public.tn_save_job(draft,data||'{"title":"Правка коллеги"}','{}');
+  perform set_config('request.jwt.claim.sub',staff::text,true);
+  perform public.tn_review_employer(pending_id,'rejected');
+  other_invite:=public.tn_invite_representative(pending_id,viewer||'@example.org');
+  perform set_config('request.jwt.claim.sub',viewer::text,true);
+  perform public.tn_accept_company_invite(other_invite);
+  assert public.tn_companies('mine')->'items'->0->>'approval'='rejected';
+  assert not public.tn_approved_company(viewer);
+  perform set_config('request.jwt.claim.sub',staff::text,true);
+  perform public.tn_review_employer(pending_id,'approved');
+  other_invite:=public.tn_invite_representative(partner_id,email);
+  perform set_config('request.jwt.claim.sub',member::text,true);
+  perform pg_temp.denied(format('select public.tn_accept_company_invite(%L)',other_invite),'22023');
+  assert public.tn_approved_company(member);
+  assert public.tn_student_profile(student)->>'full_name'='Тест '||student;
+  assert public.tn_student_catalog(student::text)->>'total'='1';
+  perform public.tn_job_action(live_job,'publish');
+  reset role;
+  assert exists(select from public.tn_file_access(profile_image,member,null));
+  assert (select author_id=primary_user from public.tn_vacancies where id=draft);
+  set local role authenticated;perform set_config('request.jwt.claim.sub',staff::text,true);
+  perform public.tn_job_action(live_job,'hide');
+  perform set_config('request.jwt.claim.sub',member::text,true);
+  perform pg_temp.denied(format('select public.tn_job_action(%L,%L)',live_job,'restore'));
+  perform pg_temp.denied(format('select public.tn_job_action(%L,%L)',live_job,'publish'));
+  perform set_config('request.jwt.claim.sub',staff::text,true);
+  perform public.tn_remove_representative(pending_id,primary_user);
+  perform set_config('request.jwt.claim.sub',primary_user::text,true);
+  assert public.tn_companies('mine')->>'total'='0' and public.tn_jobs('manage',draft)->>'total'='0';
+  perform pg_temp.denied(format('select public.tn_patch_own_company(%L,%L)',pending_id,'{}'));
+  assert public.tn_jobs('detail',draft)->>'total'='0' and public.tn_jobs('detail',staff_job)->>'total'='0';
+  assert public.tn_student_profile(student) is null;
+  perform pg_temp.denied('select public.tn_student_catalog()','P0001');
+  assert not exists(select from public.tn_files where id=logo);
+  perform pg_temp.denied(format('select public.tn_save_job(%L,%L,%L)',draft,data,'{}'));
+  perform pg_temp.denied(format('select public.tn_job_action(%L,%L)',draft,'publish'));
+  perform pg_temp.denied(format('select public.tn_save_employer(%L,%L)',pending_id,company_profile));
+  reset role;
+  assert not exists(select from public.tn_file_access(logo,primary_user,null));
+  assert not exists(select from public.tn_file_access(profile_image,primary_user,null));
+  assert (select author_id=primary_user and state='published' and hidden from public.tn_vacancies where id=live_job);
+  assert (select representative_id is null and partner_created_by is null and approval='approved' from public.tn_employers where id=pending_id);
+  set local role authenticated;perform set_config('request.jwt.claim.sub',staff::text,true);
+  assert public.tn_companies('list','approved','',1,pending_id)->'items'->0->>'partner'='false';
+  perform public.tn_remove_representative(pending_id,member);
+  invitation:=public.tn_invite_representative(partner_id,email);
+  perform set_config('request.jwt.claim.sub',member::text,true);
+  assert public.tn_accept_company_invite(invitation)=partner_id and public.tn_role()='company';
+  assert public.tn_approved_company(member);
+  assert public.tn_jobs('manage',draft)->>'total'='0';
+  perform pg_temp.denied(format('select public.tn_save_job(null,%L,%L,true)',data||jsonb_build_object('employer_id',pending_id),'{}'));
+  perform pg_temp.denied(format('select public.tn_save_employer(%L,%L)',pending_id,company_profile));
+  perform set_config('request.jwt.claim.sub',staff::text,true);
+  other_invite:=public.tn_invite_representative(partner_id,outsider||'@example.org');
+  perform public.tn_cancel_company_invite(other_invite);
+  perform set_config('request.jwt.claim.sub',outsider::text,true);
+  perform pg_temp.denied(format('select public.tn_accept_company_invite(%L)',other_invite));
+  perform set_config('request.jwt.claim.sub',staff::text,true);
+  other_invite:=public.tn_invite_representative(partner_id,outsider||'@example.org');
+  reset role;update public.tn_company_invites set expires_at=now()-interval '1 day' where id=other_invite;
+  set local role authenticated;perform set_config('request.jwt.claim.sub',outsider::text,true);
+  assert public.tn_my_company_invites()='[]'::jsonb;
+  perform pg_temp.denied(format('select public.tn_accept_company_invite(%L)',other_invite));
+  set local role anon;
+  perform pg_temp.denied('select public.tn_my_company_invites()');
+  perform pg_temp.denied(format('select public.tn_company_team(%L)',pending_id));
+end $test$;
+rollback;

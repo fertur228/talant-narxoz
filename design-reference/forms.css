@@ -1,0 +1,54 @@
+/* Shared TALANT form controls and prototype navigation. */
+.forms {
+  --tn-focus: var(--tn-primary);
+  --form-border: #a4a09b;
+  --form-soft: #f5f3f0;
+  --form-radius: 11px;
+  --form-motion: 160ms ease-out;
+  background: #fbfaf8;
+  text-rendering: optimizeLegibility;
+}
+.forms [hidden] { display: none !important; }
+.forms .workspace { width: min(1104px, 100% - 2 * var(--tn-gutter)); margin-inline: auto; }
+.form-header { background: #fff; border-bottom: 1px solid #e1ded9; }
+.form-header .workspace { display: flex; align-items: center; gap: clamp(20px, 4vw, 56px); min-height: 72px; }
+.form-header img { display: block; width: 128px; height: auto; border-radius: 3px; }
+.form-header nav { display: flex; align-self: stretch; gap: clamp(16px, 2.8vw, 36px); }
+.form-header a { display: flex; align-items: center; position: relative; color: var(--tn-muted); text-decoration: none; font-size: 14px; font-weight: 550; }
+.form-header a[aria-current] { color: var(--tn-primary); }
+.form-header a[aria-current]::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 3px; background: currentColor; border-radius: 2px 2px 0 0; }
+.forms main { padding-block: clamp(32px, 5vw, 72px) 72px; }
+.forms h1, .forms h2, .forms h3 { color: var(--tn-ink); margin: 0; text-wrap: balance; }
+.forms h1, .section-title { font-weight: 650; font-size: clamp(32px, 4vw, 52px); line-height: 1.08; letter-spacing: -.048em; }
+.forms h2, .subheading { font-weight: 650; font-size: 23px; line-height: 1.2; letter-spacing: -.032em; }
+.forms .field { display: grid; align-content: start; gap: 8px; min-width: 0; }
+.forms label, .forms legend { font-size: 14px; font-weight: 550; }
+.forms input, .forms textarea, .forms select, .forms button { font-family: inherit; }
+.forms .control {
+  width: 100%; min-width: 0; min-height: 48px; padding: 10px 14px;
+  border: 1px solid var(--form-border); border-radius: var(--form-radius);
+  background: white; color: var(--tn-ink); font: inherit; line-height: 1.4;
+  transition: border-color var(--form-motion), box-shadow var(--form-motion);
+}
+.forms .control:focus-visible { outline: 2px solid var(--tn-primary); outline-offset: 2px; }
+.forms .action, .forms .quiet {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 9px 18px; border: 1px solid transparent;
+  border-radius: var(--form-radius); font: 600 14px/1.3 var(--tn-font);
+  cursor: pointer; transition: background-color var(--form-motion), border-color var(--form-motion);
+}
+.forms .action { background: var(--tn-primary); color: white; }
+.forms .action:hover { background: var(--tn-primary-hover); }
+.forms .quiet { background: white; border-color: #ccc7c1; color: var(--tn-ink); }
+.forms .quiet:hover { background: var(--form-soft); }
+.forms button:disabled { opacity: .55; cursor: default; }
+.forms .muted { color: var(--tn-muted); }
+.forms .control[aria-invalid=true] { border-color: var(--tn-primary); }
+@media (max-width: 500px) {
+  .form-header .workspace { min-height: 60px; gap: 22px; }
+  .form-header img { width: 98px; }
+  .form-header a { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forms *, .forms *::before, .forms *::after { animation-duration: 0s !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ title }} · TALANT NARXOZ{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'students/editor.css' %}">
+{% if stored_attachment %}
+  <link rel="stylesheet" href="{% static 'students/attachments.css' %}">
+  <script defer src="{% static 'students/attachments.js' %}"></script>
+{% endif %}
+{% if editor_kind == 'profile' %}<link rel="stylesheet" href="{% static 'students/avatar.css' %}">{% endif %}
+<script src="{% static 'students/image_editor.js' %}" defer></script>
+<script src="{% static 'students/editor.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+<section class="student-editor">
+  {% if cancel %}<a class="editor-back" href="{{ return_url }}">{% if return_collection %}К списку{% else %}К моему профилю{% endif %}</a>{% endif %}
+  {% if editor_kind == "profile" and not form.instance.pk %}
+    <header class="tn-mascot-state tn-mascot-state--compact student-welcome">
+      <div class="tn-mascot-copy">
+        <h1>{{ title }}</h1>
+        <p>Укажите ФИО, факультет и курс. Навыки и проекты можно добавить позже.</p>
+      </div>
+      {% include "mascot.html" with pose="welcome" only %}
+    </header>
+  {% else %}
+    <h1>{{ title }}</h1>
+  {% endif %}
+  <form method="post" enctype="multipart/form-data" novalidate data-network-form data-dirty-editor{% if form.errors %} data-bound-errors{% endif %}>
+    {% csrf_token %}{% include 'form_errors.html' %}
+    {% for hidden in form.hidden_fields %}{{ hidden }}{{ hidden.errors }}{% endfor %}
+    {% if editor_kind == "profile" %}
+    <section class="form-section" aria-labelledby="editor-personal"><h2 id="editor-personal">Личные данные</h2>
+      <div class="form-section-fields">
+        {% include 'students/image_editor.html' with field=form.photo remove_field=form.remove_photo initial_url=initial_photo initials=form.instance.initials subject='фото' name_field='full_name' frame_field=form.avatar_frame %}
+        {% include 'field.html' with field=form.avatar_frame %}
+        {% include 'field.html' with field=form.full_name %}
+      </div>
+    </section>
+    <section class="form-section" aria-labelledby="editor-school"><h2 id="editor-school">Учёба</h2>
+      <div class="form-section-fields">
+        {% include 'field.html' with field=form.faculty %}
+        {% include 'field.html' with field=form.specialty %}
+        {% include 'students/segments.html' with field=form.course compact=True %}
+      </div>
+    </section>
+    <section class="form-section" aria-labelledby="editor-bio"><h2 id="editor-bio">О себе</h2>
+      <div class="form-section-fields">
+        {% include 'field.html' with field=form.bio %}
+        <span class="editor-counter" id="bio-count" data-counter>{{ form.bio.value|default:''|length }} / 300</span>
+      </div>
+    </section>
+    <section class="form-section" aria-labelledby="editor-work"><h2 id="editor-work">Навыки и интересы</h2>
+      <div class="form-section-fields">
+        {% include 'field.html' with field=form.skills %}
+        {% include 'students/segments.html' with field=form.search_status %}
+        {% include 'field.html' with field=form.open_projects %}
+      </div>
+    </section>
+    <section class="form-section" aria-labelledby="editor-contact"><h2 id="editor-contact">Публичные контакты</h2>
+      <div class="form-section-fields">
+        {% include 'field.html' with field=form.linkedin %}
+        {% include 'field.html' with field=form.telegram %}
+        {% include 'field.html' with field=form.github %}
+        {% include 'field.html' with field=form.phone %}
+        {% include 'field.html' with field=form.contact_email %}
+      </div>
+    </section>
+    {% else %}
+      {% include 'students/entry_fields.html' %}
+    {% endif %}
+    <div class="editor-footer">
+      <span class="editor-state" data-editor-state role="status" aria-live="polite"></span>
+      <div class="editor-commands">
+        {% if delete_url %}<a class="pf-link" href="{{ delete_url }}">Удалить запись</a>{% endif %}
+        <button type="button" class="editor-command" data-editor-revert hidden>Отменить</button>
+        <button type="submit" class="editor-command primary-edit" data-editor-save>Сохранить</button>
+      </div>
+    </div>
+  </form>
+</section>
+{% endblock %}

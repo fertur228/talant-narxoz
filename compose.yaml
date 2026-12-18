@@ -1,0 +1,27 @@
+services:
+  app:
+    build: .
+    env_file: .env
+    environment:
+      TALANT_ENV: production
+      TALANT_SITE_URL: https://${TALANT_DOMAIN:?Укажите домен}
+      TALANT_DATA_DIR: /data
+      TRUST_HTTPS_PROXY: "1"
+    volumes:
+      - talant_data:/data
+    restart: unless-stopped
+  proxy:
+    image: caddy:2-alpine
+    depends_on: [app]
+    environment:
+      TALANT_DOMAIN: ${TALANT_DOMAIN:?Укажите домен}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+volumes:
+  talant_data:
+  caddy_data:
+  caddy_config:

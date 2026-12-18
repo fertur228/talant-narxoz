@@ -1,0 +1,12 @@
+.team-company { color: var(--tn-muted); overflow-wrap:anywhere; margin-block: -8px 24px; }
+.team-layout { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items:start; gap:var(--tn-s5); }
+.team-lists,.team-invite-form { display:grid; gap:var(--tn-s4); }
+.team-layout h2,.team-invites h2 { font-size:var(--tn-subheading); margin:0 0 12px; }
+.team-layout section,.team-invites { min-width:0; overflow-wrap:anywhere; }
+.team-layout ul { list-style:none; padding:0; margin:0; }
+.team-layout li,.team-invites article { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-block:10px; border-top:1px solid var(--tn-line); }
+.team-layout .tn-link { display:inline-flex; align-items:center; min-height:44px; margin-top:8px; }
+.team-invite-form { margin:16px 0 0; justify-items:start; }
+.team-invite-form .form-field { width:100%; }
+.team-invites { margin-bottom:24px; }
+@media (max-width:760px){ .team-layout { grid-template-columns: 1fr; } }

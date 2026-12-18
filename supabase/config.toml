@@ -1,0 +1,40 @@
+project_id = "talant-pages-local"
+
+[api]
+port = 57321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+[db]
+port = 57322
+shadow_port = 57320
+major_version = 17
+[db.seed]
+enabled = false
+[studio]
+enabled = false
+[inbucket]
+enabled = true
+port = 57324
+[auth]
+site_url = "http://127.0.0.1:8788"
+additional_redirect_urls = [
+  "http://127.0.0.1:8788/accounts/callback/",
+  "http://127.0.0.1:8788/accounts/recovery/",
+  "http://127.0.0.1:8788/accounts/oauth/callback/",
+]
+minimum_password_length = 10
+[auth.email]
+enable_confirmations = true
+max_frequency = "1s"
+[auth.rate_limit]
+email_sent = 100
+[storage]
+enabled = true
+file_size_limit = "10MiB"
+[realtime]
+enabled = false
+[analytics]
+enabled = false
+[functions.talant-files]
+verify_jwt = false

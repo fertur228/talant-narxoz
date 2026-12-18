@@ -1,0 +1,14 @@
+<form class="pf-inline-form" data-inline-form method="post" action="{{ action }}" enctype="multipart/form-data" novalidate>
+  <h2>{{ title }}</h2>
+  {% csrf_token %}{% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+  {% if delete_entry %}<p>«{{ delete_entry.title }}» и её материалы исчезнут из портфолио.</p>{% endif %}
+  {% if stored_attachment %}{% include 'students/attachment.html' with entry=stored_attachment only %}{% endif %}
+  {% for field in form.visible_fields %}
+    {% if field.name == "status" %}{% include 'students/segments.html' with field=field %}{% else %}{% include 'field.html' with field=field %}{% endif %}
+  {% endfor %}
+  <p class="form-errors" data-inline-error role="alert" hidden></p>
+  <div class="pf-inline-commands">
+    <button type="submit" class="tn-btn">{% if delete_entry %}Удалить{% else %}Сохранить{% endif %}</button>
+    <button type="button" class="tn-btn tn-btn--secondary" data-inline-cancel>Отмена</button>
+  </div>
+</form>

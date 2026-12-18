@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Работа и стажировки · TALANT NARXOZ{% endblock %}
+{% block head %}{{ block.super }}<link rel="stylesheet" href="{% static 'jobs/board.css' %}"><script defer src="{% static 'jobs/board.js' %}"></script>{% endblock %}
+{% block content %}
+{% include "jobs/symbols.html" %}
+<section class="board-results" id="board-results" aria-labelledby="result-title" tabindex="-1">
+  <div class="board-head">
+    <div data-search-part="job-heading">
+    <h1 class="tn-heading board-title" id="result-title">
+      Актуальные вакансии <span class="result-count" data-search-summary role="status" aria-label="Количество вакансий">{{ page.paginator.count }}</span>
+    </h1>
+    </div>
+    <form id="board-search" class="board-search" data-network-form role="search" aria-label="Поиск вакансий" action="{% url 'jobs:board' %}#board-results" method="get">
+      <label for="job-query" class="tn-label">Поиск по должности, компании или навыку</label>
+      <div class="job-search-row">
+        <div class="job-search-input">{% include "jobs/icon.html" with id="search" %}<input id="job-query" class="tn-input" type="search" name="q" value="{{ q }}" maxlength="150" placeholder="Например, аналитик"></div>
+        <button class="tn-btn" type="submit">Найти</button>
+      </div>
+      <input type="hidden" name="kind" value="{{ request.GET.kind }}">
+    </form>
+  </div>
+  <div class="board-controls">
+    <label class="board-sort">{% include "jobs/icon.html" with id="sort" %}<select name="sort" aria-label="Сортировка вакансий" form="board-search"><option value="new">Сначала новые</option><option value="old"{% if sort == "old" %} selected{% endif %}>Сначала ранние</option><option value="deadline"{% if sort == "deadline" %} selected{% endif %}>По дате окончания</option></select></label>
+    <nav class="type-list" aria-label="Тип предложения" data-search-part="job-types">{% for label,query,active in type_links %}<a class="type-select" href="{% url 'jobs:board' %}{% if query %}?{{ query }}{% endif %}#board-results" {% if active %}aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+    <details class="extra-filters">
+      <summary aria-controls="job-filter-panel">{% include "jobs/icon.html" with id="filters" %}Фильтры<span data-search-part="job-filter-count">{% if extra_count %}<span class="filter-badge">{{ extra_count }}</span>{% endif %}</span></summary>
+      <div class="filter-fields" id="job-filter-panel">
+        <fieldset class="job-options"><legend>Занятость</legend><div>
+          <label><input form="board-search" type="radio" name="employment" value="" {% if not request.GET.employment %}checked{% endif %}><span>Любая</span></label>
+          {% for value,label in employments %}<label><input form="board-search" type="radio" name="employment" value="{{ value }}" {% if request.GET.employment == value %}checked{% endif %}><span>{{ label }}</span></label>{% endfor %}
+        </div></fieldset>
+        <fieldset class="job-options"><legend>Формат работы</legend><div>
+          <label><input form="board-search" type="radio" name="work_format" value="" {% if not request.GET.work_format %}checked{% endif %}><span>Любой</span></label>
+          {% for value,label in formats %}<label><input form="board-search" type="radio" name="work_format" value="{{ value }}" {% if request.GET.work_format == value %}checked{% endif %}><span>{{ label }}</span></label>{% endfor %}
+        </div></fieldset>
+        <label class="skill-query"><span class="tn-label">Навык</span><input class="tn-input" type="search" form="board-search" name="skill" list="job-skill-names" data-suggest-url="{% url 'skills:search' %}" placeholder="Например, SQL" maxlength="150" value="{{ skill_text }}"></label>
+        <datalist id="job-skill-names"></datalist>
+        <button class="tn-btn tn-btn--secondary" form="board-search" type="submit">Применить</button>
+      </div>
+    </details>
+    <div class="active-conditions" data-search-part="job-chips" aria-label="Применённые условия">{% for text,query in active_filters %}
+      <a href="{% url 'jobs:board' %}{% if query %}?{{ query }}{% endif %}#board-results" aria-label="Снять условие «{{ text }}»">{{ text }} <span aria-hidden="true">×</span></a>
+    {% endfor %}{% if active_filters and page %}<a class="board-reset" href="{% url 'jobs:board' %}#board-results">Сбросить фильтры</a>{% endif %}</div>
+  </div>
+  <div class="vacancy-grid" data-search-part="job-grid">
+  {% for job in page %}
+    <a id="vacancy-{{ job.pk }}" class="tn-card vacancy-card" href="{% url 'jobs:detail' job.pk %}?source=board{% if list_params %}&amp;{{ list_params }}{% endif %}">
+      <div class="card-top">{% include "jobs/mark.html" with employer=job.employer %}<span id="employer-{{ job.pk }}" class="employer-name">{{ job.employer.name }}</span><span class="vacancy-type">{{ job.get_kind_display }}</span></div>
+      <h3 id="title-{{ job.pk }}" class="tn-subheading card-title">{{ job.title }}</h3>
+      <p class="card-meta">{% if job.city %}<span>{% include "jobs/icon.html" with id="locate" %}{{ job.city }}</span>{% endif %}<span>{{ job.get_work_format_display }}</span></p>
+      <div class="skill-tags">{% for skill in job.skills.all|slice:":3" %}<span>{{ skill }}</span>{% endfor %}</div>
+      <div class="card-foot"><strong>{% if job.salary %}{{ job.salary }}{% else %}{{ job.get_employment_display }} занятость{% endif %}</strong><span class="card-read">Подробнее</span></div>
+    </a>
+  {% empty %}
+    <div class="board-empty tn-card tn-mascot-state">
+      {% if filtered %}
+        <div class="tn-mascot-copy"><h3>Вакансий по такому запросу нет</h3><p>Попробуйте другую должность или снимите фильтры.</p><a class="tn-btn tn-btn--secondary" href="{% url 'jobs:board' %}#board-results">Сбросить фильтры</a></div>
+        {% include 'mascot.html' with pose='search' only %}
+      {% else %}
+        <div class="tn-mascot-copy"><h3>Активных вакансий пока нет</h3><p>Предложения появятся здесь после публикации.</p></div>
+        {% include 'mascot.html' with pose='empty' only %}
+      {% endif %}
+    </div>
+  {% endfor %}
+  </div>
+  <div data-search-part="job-pages">{% if page.has_other_pages %}<nav class="board-pagination" aria-label="Страницы вакансий">{% if page.has_previous %}<a class="tn-btn tn-btn--secondary" href="?{{ params }}&amp;page={{ page.previous_page_number }}#board-results">Назад</a>{% endif %}<span>{{ page.number }} из {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="tn-btn tn-btn--secondary" href="?{{ params }}&amp;page={{ page.next_page_number }}#board-results">Далее</a>{% endif %}</nav>{% endif %}</div>
+</section>
+{% endblock %}

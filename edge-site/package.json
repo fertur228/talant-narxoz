@@ -1,0 +1,22 @@
+{
+  "name": "talant-narxoz-pages",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "wrangler pages dev dist",
+    "test": "node --test tests/*.test.mjs",
+    "deploy": "node publish.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.119.2",
+    "pdfjs-dist": "6.5.438"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "wrangler": "4.166.0"
+  }
+}

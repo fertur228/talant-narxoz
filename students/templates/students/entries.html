@@ -1,0 +1,16 @@
+  <article class="pf-entry">
+    <div class="pf-entry-heading">
+      {% if full %}<h2>{{ entry.title }}</h2>{% else %}<h3>{{ entry.title }}</h3>{% endif %}
+      {% if owner %}<a class="pf-entry-action" data-entry-dialog data-entry-key="edit-{{ entry.pk }}" aria-haspopup="dialog" aria-label="Редактировать {{ entry.get_kind_display|lower }} «{{ entry.title }}»" title="Редактировать {{ entry.get_kind_display|lower }}" href="{% url 'students:entry_edit' entry.kind entry.pk %}{% if full %}?from={{ section.slug }}{% endif %}">
+        {% include 'students/pencil_icon.html' %}
+      </a>{% endif %}
+    </div>
+    {% if entry.kind == 'project' %}<p class="pf-meta">{{ entry.get_status_display }}{% if entry.started_on and entry.ended_on %} · {{ entry.started_on|date:'F Y' }} — {{ entry.ended_on|date:'F Y' }}{% elif entry.started_on %}{% if entry.status == 'active' %} · {{ entry.started_on|date:'F Y' }} — по настоящее время{% else %} · Начало — {{ entry.started_on|date:'F Y' }}{% endif %}{% elif entry.ended_on %} · Окончание — {{ entry.ended_on|date:'F Y' }}{% endif %}</p>
+      {% if entry.description %}<p>{{ entry.description|linebreaksbr }}</p>{% endif %}
+    {% else %}<p class="pf-meta">{{ entry.issuer }}{% if entry.issued_on %} · Дата выдачи — {{ entry.issued_on|date:'F Y' }}{% endif %}{% if entry.expires_on %} · Действителен до {{ entry.expires_on|date:'E Y' }}{% endif %}</p>{% endif %}
+    {% if entry.skills.all %}<ul class="pf-tags" aria-label="Навыки">{% for skill in entry.skills.all %}<li>{{ skill }}</li>{% endfor %}</ul>{% endif %}
+    {% if entry.external_url %}<a class="pf-link" href="{{ entry.external_url }}" target="_blank" rel="noopener noreferrer">Открыть внешнюю ссылку</a>{% endif %}
+    {% if entry.file %}
+      {% include "students/attachment.html" with entry=entry token=token only %}
+    {% endif %}
+  </article>

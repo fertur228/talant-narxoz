@@ -1,0 +1,13 @@
+<div class="form-field{% if field.errors %} invalid{% endif %}" data-field="{{ field.name }}">
+  <fieldset class="editor-course">
+    <legend>{{ field.label }}{% if field.field.required %} <span aria-hidden="true">*</span>{% endif %}</legend>
+    <div class="editor-segments{% if not compact %} editor-segments-text{% endif %}">
+      {% for option in field %}<label>
+        <input type="radio" name="{{ field.html_name }}" value="{{ option.data.value }}" id="{{ option.id_for_label }}" aria-label="{{ option.choice_label }}"
+               {% if field.field.required %}required{% endif %}{% if option.data.selected %} checked{% endif %}{% if field.errors %} aria-invalid="true" aria-describedby="{{ field.auto_id }}_error"{% endif %}>
+        <span>{% if compact %}{{ option.data.value.instance.number }}{% else %}{{ option.choice_label }}{% endif %}</span>
+      </label>{% endfor %}
+    </div>
+  </fieldset>
+  <div class="form-errors" role="alert"{% if not field.errors %} hidden{% endif %}>{{ field.errors }}</div>
+</div>

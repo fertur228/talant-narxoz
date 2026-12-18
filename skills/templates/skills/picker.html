@@ -1,0 +1,7 @@
+<div class="skill-picker" data-skills data-search="{{ search_url }}" data-create="{{ create_url }}">
+  <div class="skill-chips"></div>
+  <select name="{{ widget.name }}" multiple hidden>{% for group, options, index in widget.optgroups %}{% for opt in options %}<option value="{{ opt.value }}" selected>{{ opt.label }}</option>{% endfor %}{% endfor %}</select>
+  <input type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" maxlength="255" autocomplete="off" placeholder="Начните вводить название" aria-label="Поиск навыков" aria-controls="{{ widget.attrs.id }}-results" {% include "django/forms/widgets/attrs.html" %}>
+  <small class="skill-status" aria-live="polite"></small>
+  <div class="skill-suggestions" id="{{ widget.attrs.id }}-results" role="listbox" aria-label="Варианты навыков" hidden></div>
+</div>

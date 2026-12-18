@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}{{ heading }} · TALANT NARXOZ{% endblock %}
+{% block content %}
+<section class="auth-card" aria-labelledby="account-title">
+  <h1 id="account-title">{{ heading }}</h1>
+  {% if description %}<p>{{ description }}</p>{% endif %}
+  {% if intent and request.resolver_match.url_name == 'login' %}
+    <p>Впервые в Talant? <a href="{% url 'accounts:register' %}{{ intent }}">Создать аккаунт</a></p>
+  {% endif %}
+  <form method="post" data-network-form novalidate {% if request.resolver_match.url_name == 'register' %}data-registration{% endif %}>
+    {% csrf_token %}
+    {% include 'fields.html' %}
+    <button class="tn-btn primary" type="submit">{{ button }}</button>
+  </form>
+  {% if request.resolver_match.url_name == 'login' %}
+    <div class="auth-links"><a href="{% url 'accounts:reset' %}{{ intent }}">Забыли пароль?</a><a href="{% url 'accounts:resend' %}{{ intent }}">Подтвердить почту</a></div>
+    {% if not intent %}<p class="auth-bottom">Впервые в Talant? <a href="{% url 'accounts:register' %}">Создать аккаунт</a></p>{% endif %}
+  {% elif request.resolver_match.url_name == 'register' %}
+    <p class="auth-bottom">Уже есть аккаунт? <a href="{% url 'accounts:login' %}{{ intent }}">Войти</a></p>
+  {% elif request.resolver_match.url_name != 'redeem' %}
+    <div class="auth-links"><a href="{% url 'accounts:login' %}{{ intent }}">Ко входу</a></div>
+  {% endif %}
+</section>
+{% endblock %}

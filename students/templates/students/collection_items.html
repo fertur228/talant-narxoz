@@ -1,0 +1,14 @@
+{% if section.items %}
+  {% if section.slug == "skills" %}
+    <ul class="pf-tags" aria-label="Навыки">{% for skill in section.items %}<li>{{ skill }}</li>{% endfor %}</ul>
+  {% else %}
+    {% for entry in section.items %}{% include "students/entries.html" %}{% endfor %}
+  {% endif %}
+{% elif owner and section.slug == "projects" %}
+  <div class="tn-mascot-state tn-mascot-state--compact">
+    <p class="pf-meta tn-mascot-copy">Для первого проекта подойдёт курсовая работа, прототип или кейс с хакатона.</p>
+    {% include "mascot.html" with pose="first-project" only %}
+  </div>
+{% else %}
+  <p class="pf-meta">{{ section.definition.empty }}</p>
+{% endif %}

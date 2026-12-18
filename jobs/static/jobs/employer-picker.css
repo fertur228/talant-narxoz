@@ -1,0 +1,22 @@
+[data-employer-picker] { min-width: 0; }
+.employer-options {
+  max-height: min(16rem, 35vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--tn-control-border);
+  border-radius: var(--tn-radius-control);
+  background: var(--tn-surface);
+}
+.employer-options[hidden], .employer-match:empty { display: none; }
+.employer-options [role=option] {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.employer-options [role=option] + [role=option] { border-top: 1px solid var(--tn-line); }
+.employer-options [role=option]:is(:hover, [aria-selected=true]) { background: #f9efed; color: var(--tn-primary); }
+.employer-options small, .employer-match { color: var(--tn-muted); overflow-wrap: anywhere; }

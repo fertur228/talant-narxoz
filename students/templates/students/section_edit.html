@@ -1,0 +1,3 @@
+{% if owner %}<a class="pf-section-pencil" data-inline-url="{% url 'students:inline_section' section_key %}" href="{{ href }}{{ fragment }}" aria-label="Редактировать раздел «{{ label }}»" title="Редактировать раздел «{{ label }}»">
+  {% include 'students/pencil_icon.html' %}
+</a>{% endif %}

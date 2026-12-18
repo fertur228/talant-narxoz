@@ -1,0 +1,8 @@
+<span class="student-frame" data-avatar-frame="{{ person.avatar_frame }}">
+  {% if person.photo %}
+    <img class="{{ portrait_class }}" alt="" width="{{ size }}" height="{{ size }}"
+         {% if lazy %}loading="lazy"{% endif %}
+         src="{% if token %}{% url 'students:shared_asset' token person.pk 'photo' 0 %}{% else %}{% url 'students:asset' person.pk 'photo' 0 %}{% endif %}">
+  {% else %}<span class="{{ portrait_class }}" aria-hidden="true">{{ person.initials }}</span>{% endif %}
+  {% if person.avatar_frame != 'none' %}<span class="student-frame-label">{{ person.get_avatar_frame_display }}</span>{% endif %}
+</span>

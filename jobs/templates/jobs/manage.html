@@ -1,0 +1,35 @@
+{% extends "jobs/section.html" %}
+{% block title %}Управление вакансиями · Talant{% endblock %}
+{% block workspace %}
+<div class="jobs-pagehead"><h1>{% if request.user.role == 'university' %}Вакансии{% else %}Мои вакансии{% endif %}</h1>{% if vacancies %}<a class="tn-btn" href="{% url 'jobs:create' %}">Создать вакансию</a>{% endif %}</div>
+{% if employer and employer.approval != 'approved' %}<p class="company-review">Статус компании · <strong>{{ employer.get_approval_display }}</strong>. Публикация станет доступна после одобрения.</p>{% endif %}
+<div class="management-list">{% for job in vacancies %}<article class="management-card" aria-labelledby="job-{{ job.pk }}">
+<div class="card-top">{% include 'jobs/mark.html' with employer=job.employer %}<div>{{ job.employer.name }} · {{ job.get_kind_display }}</div></div>
+<h2 id="job-{{ job.pk }}"><a href="{% url 'jobs:detail' job.pk %}">{{ job.title }}</a></h2><p><strong>{{ job.status_label }}</strong> · До {{ job.deadline|date:"j E Y" }}</p>
+<div class="jobs-actions">
+{% if request.user.role == 'company' and job.author.role == 'company' or request.user.role == 'university' and job.author_id == request.user.pk %}
+<a class="tn-btn tn-btn--secondary" href="{% url 'jobs:edit' job.pk %}">Редактировать</a>
+<a class="tn-btn tn-btn--secondary" href="{% url 'jobs:extend' job.pk %}">Продлить</a>
+{% if job.state == 'published' %}{% include 'jobs/control.html' with action='close' label='Закрыть' %}{% elif not job.hidden %}{% if request.user.role == 'university' or employer.approval == 'approved' %}{% include 'jobs/control.html' with action='publish' label='Опубликовать' %}{% endif %}{% endif %}
+{% endif %}
+{% if request.user.role == 'company' and job.author.role == 'university' %}<small>Публикация университета</small>{% endif %}
+{% if request.user.role == 'university' %}{% if job.hidden %}{% include 'jobs/control.html' with action='restore' label='Отменить скрытие' %}{% else %}{% include 'jobs/control.html' with action='hide' label='Скрыть' %}{% endif %}{% endif %}
+</div></article>{% empty %}
+<div class="board-empty tn-card tn-mascot-state">
+  <div class="tn-mascot-copy">
+    <h2>Здесь появятся ваши вакансии</h2>
+    {% if employer or request.user.role == 'university' %}
+      <p>Подготовьте первый черновик с задачами, условиями и способом отклика.</p>
+      <a class="tn-btn" href="{% url 'jobs:create' %}">Создать вакансию</a>
+    {% else %}
+      <p>Заполните профиль компании, чтобы создать первую вакансию.</p>
+      <a href="{% url 'jobs:company_profile' %}" class="tn-btn">Заполнить профиль компании</a>
+    {% endif %}
+  </div>
+  {% if employer or request.user.role == 'university' %}
+    {% include 'mascot.html' with pose='apply' only %}
+  {% else %}
+    {% include 'mascot.html' with pose='welcome' only %}
+  {% endif %}
+</div>{% endfor %}</div>
+{% endblock %}

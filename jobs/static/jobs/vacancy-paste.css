@@ -1,0 +1,29 @@
+.vp-panel {
+  background: var(--tn-surface, #fff);
+  border: 1px solid var(--tn-line, #dedbd7);
+  border-radius: 12px;
+  padding: 0 1rem;
+}
+.vp-panel summary {
+  cursor: pointer;
+  padding: .85rem 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.vp-panel :is(summary,button,select,textarea):focus-visible {
+  outline: 2px solid var(--tn-primary, #991e1e);
+  outline-offset: 3px;
+}
+.vp-panel .vp-body, .vp-panel .vp-review { display: grid; gap: .8rem; min-width: 0; }
+.vp-panel .vp-body { padding: .25rem 0 1rem; }
+.vp-panel label { display: grid; gap: .4rem; font-weight: 600; }
+.vp-panel :is(textarea, select) { width: 100%; min-width: 0; max-width: 100%; }
+.vp-panel textarea { resize: vertical; min-height: 5rem; }
+.vp-panel button { justify-self: start; min-height: 44px; }
+.vp-panel .vp-fields { border-block: 1px solid var(--tn-line, #dedbd7); }
+.vp-fields dl { margin: 0 0 1rem; max-height: 19rem; overflow: auto; overscroll-behavior: contain; }
+.vp-fields dt { font-weight: 600; }
+.vp-fields dd { margin: .25rem 0 .85rem; white-space: pre-line; overflow-wrap: anywhere; }
+.vp-fields dd:last-child { margin-bottom: 0; }
+.vp-panel p { margin: 0; overflow-wrap: anywhere; }
+.vp-panel [hidden], .vp-notice:empty { display: none; }

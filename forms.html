@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Студенты · TALANT NARXOZ</title>
+<link rel="stylesheet" href="static/design.css">
+<link rel="stylesheet" href="design-reference/forms.css">
+<link rel="stylesheet" href="design-reference/catalog.css">
+<link rel="stylesheet" href="design-reference/profile.css">
+<script defer src="design-reference/catalog.js"></script>
+<script defer src="design-reference/profile.js"></script>
+</head>
+<body class="tn-ui forms">
+<header class="form-header"><div class="workspace">
+<img src="static/assets/talant-narxoz.png" alt="TALANT NARXOZ" width="128" height="44">
+<nav aria-label="Экраны прототипа"><a href="#catalog" aria-current="page">Студенты</a><a href="#profile">Мой профиль</a></nav>
+</div></header>
+<main class="workspace">
+<section id="catalog">
+<h1 class="section-title">Студенты</h1>
+<form class="catalog-search" id="catalog-search" role="search" aria-label="Поиск студентов">
+  <div class="toolbar">
+    <label class="field catalog-query">
+      <span>Имя студента</span>
+      <input name="studentName" type="search" placeholder="Имя или фамилия" autocomplete="off">
+    </label>
+    <label class="field catalog-query">
+      <span>Навык</span>
+      <input name="skill" type="search" placeholder="Например, Python" autocomplete="off">
+    </label>
+    <button type="button" class="catalog-filter-button" aria-expanded="false" aria-controls="catalog-filters">
+      <span class="catalog-filter-icon" aria-hidden="true"></span>Фильтры<span class="catalog-badge" hidden></span>
+    </button>
+  </div>
+  <div class="catalog-panel" id="catalog-filters" hidden>
+    <fieldset>
+      <legend>Курс</legend>
+      <div class="catalog-choices">
+        <label><input type="radio" name="course" value="" checked><span>Все курсы</span></label>
+        <label><input type="radio" name="course" value="1"><span>1 курс</span></label>
+        <label><input type="radio" name="course" value="2"><span>2 курс</span></label>
+        <label><input type="radio" name="course" value="3"><span>3 курс</span></label>
+        <label><input type="radio" name="course" value="4"><span>4 курс</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Статус поиска</legend>
+      <div class="catalog-choices">
+        <label><input type="radio" name="status" value="" checked><span>Все статусы</span></label>
+        <label><input type="radio" name="status" value="Ищу работу"><span>Ищу работу</span></label>
+        <label><input type="radio" name="status" value="Ищу стажировку"><span>Ищу стажировку</span></label>
+        <label><input type="radio" name="status" value="Пока не ищу"><span>Пока не ищу</span></label>
+      </div>
+    </fieldset>
+    <label class="catalog-projects"><input type="checkbox" name="projects"> Открыты к проектам университета</label>
+  </div>
+</form>
+<div class="catalog-active" aria-label="Выбранные условия" hidden></div>
+<div class="catalog-results-header">
+  <h2 class="subheading">Результаты поиска</h2>
+  <span class="muted" id="catalog-count" role="status"></span>
+</div>
+<ul class="rows" id="catalog-results"></ul>
+<div class="catalog-empty" hidden>
+  <h3>Студенты не найдены</h3>
+  <p>Попробуйте другой запрос или снимите фильтры.</p>
+  <button type="button" class="catalog-reset">Сбросить поиск</button>
+</div>
+
+</section>
+<section id="profile" hidden>
+<div class="profile-wrap">
+  <h1 class="section-title">Редактировать профиль</h1>
+  <form id="profile-form" class="profile-form" novalidate>
+    <section class="profile-group" aria-labelledby="profile-personal-heading">
+      <h2 id="profile-personal-heading" class="subheading">Личные данные</h2>
+      <div class="profile-fields">
+        <div class="profile-photo-row">
+          <div class="profile-portrait" aria-hidden="true"><span id="profile-initials">АН</span><img id="profile-image" alt="" hidden></div>
+          <div class="profile-photo-meta">
+            <div class="profile-photo-actions">
+              <label class="profile-file-picker"><span id="profile-photo-label">Добавить фото</span><input id="profile-photo" type="file" accept="image/jpeg,image/png,image/webp" aria-labelledby="profile-photo-label" aria-describedby="profile-upload-hint profile-photo-error"></label>
+              <button id="profile-remove" type="button" class="profile-text-action" hidden>Удалить</button>
+            </div>
+            <div class="profile-hint" id="profile-upload-hint">JPG, PNG или WebP до 10 МБ</div>
+          </div>
+        </div>
+        <p class="profile-error" id="profile-photo-error" role="alert"></p>
+        <label class="field profile-field" for="profile-name"><span>ФИО <span class="profile-required" aria-hidden="true">*</span></span>
+          <input class="control" id="profile-name" name="name" required autocomplete="name" value="Алина Нурбекова" aria-describedby="profile-name-error">
+        </label>
+        <p class="profile-error" id="profile-name-error" role="alert"></p>
+      </div>
+    </section>
+    <section class="profile-group" aria-labelledby="profile-education-heading">
+      <h2 id="profile-education-heading" class="subheading">Учёба</h2>
+      <div class="profile-fields">
+        <label class="field profile-field" for="profile-faculty"><span>Факультет <span class="profile-required" aria-hidden="true">*</span></span>
+          <span class="profile-select"><select id="profile-faculty" class="control" name="faculty" required>
+            <option selected>ШЦТ</option><option>Школа экономики и менеджмента</option><option>Школа права и госуправления</option>
+          </select></span>
+        </label>
+        <fieldset class="profile-course">
+          <legend>Курс <span class="profile-required" aria-hidden="true">*</span></legend>
+          <div class="profile-segments">
+            <label><input type="radio" name="course" value="1" aria-label="1 курс" required><span>1</span></label>
+            <label><input type="radio" name="course" value="2" aria-label="2 курс"><span>2</span></label>
+            <label><input type="radio" name="course" value="3" aria-label="3 курс" checked><span>3</span></label>
+            <label><input type="radio" name="course" value="4" aria-label="4 курс"><span>4</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+    <section class="profile-group" aria-labelledby="profile-about-heading">
+      <h2 id="profile-about-heading" class="subheading">О себе</h2>
+      <div class="profile-fields">
+        <label class="field profile-field" for="profile-bio"><span>Короткое описание</span>
+          <textarea class="control" name="bio" id="profile-bio" rows="3" maxlength="300" aria-describedby="profile-char-count">Учусь на третьем курсе ШЦТ. Разрабатываю интерфейсы и исследую, как студенты используют цифровые сервисы университета.</textarea>
+        </label>
+        <span class="profile-hint profile-counter" id="profile-char-count"></span>
+      </div>
+    </section>
+    <div class="profile-footer">
+      <span class="profile-hint" id="profile-state" role="status" aria-live="polite">Изменений нет</span>
+      <div class="profile-command"><button type="button" class="quiet" disabled id="profile-revert">Отменить</button><button type="submit" class="action" disabled id="profile-save">Сохранить</button></div>
+    </div>
+  </form>
+</div>
+
+</section></main>
+<script>
+function selectPage(moveFocus) {
+  const page = location.hash === '#profile' ? 'profile' : 'catalog';
+  for (const section of document.querySelectorAll('main > section')) {
+    section.hidden = section.id !== page;
+  }
+  for (const link of document.querySelectorAll('.form-header nav a')) {
+    if (link.hash === '#' + page) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  const heading = document.querySelector('#' + page + ' h1');
+  document.title = heading.textContent + ' · TALANT NARXOZ';
+  if (moveFocus) {
+    heading.tabIndex = -1;
+    heading.focus({preventScroll: true});
+    window.scrollTo(0, 0);
+  }
+}
+selectPage(false);
+window.addEventListener('hashchange', () => selectPage(true));
+</script>
+</body></html>

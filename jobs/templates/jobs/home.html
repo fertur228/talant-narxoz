@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+{% block html_attributes %} class="tn-landing-page"{% endblock %}
+{% block title %}Talant Narxoz · Карьерная платформа Нархоза{% endblock %}
+{% block head %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'jobs/landing.css' %}">
+  <link rel="stylesheet" href="{% static 'jobs/landing-audiences.css' %}">
+  <link rel="stylesheet" href="{% static 'jobs/landing-guide.css' %}">
+  <link rel="stylesheet" href="{% static 'jobs/landing-motion.css' %}">
+  <script defer src="{% static 'jobs/landing-motion.js' %}"></script>
+{% endblock %}
+{% block content %}
+  {% with student_action="Создать портфолио" %}
+  {% include "jobs/landing.html" %}
+  {% include "jobs/landing_audiences.html" %}
+  {% include "jobs/landing_guide.html" %}
+  {% include "jobs/landing_join.html" %}
+  {% endwith %}
+{% endblock %}
